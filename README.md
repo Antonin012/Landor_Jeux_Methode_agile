@@ -50,3 +50,6 @@ plusieurs US n'était finit donc la prédictibilité n'était pas bonne
 
 # Mémo
 N’oubliez pas d’ajouter une photo du radiateur d’information (kanban + BurnUp) au moment de la rétrospective.
+
+![](res/photo/feuille.webp)
+![](res/photo/post-it.webp)
