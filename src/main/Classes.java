@@ -16,6 +16,14 @@ public enum Classes {
         this.TAUX_CRITIQUE=TAUX_CRITIQUE;
         this.INTELLIGENCE=INTELLIGENCE;
     }
+
+    public int getHP() {return HP;}
+    public int getATTAQUE() {return ATTAQUE;}
+    public int getDEFENSE() {return DEFENSE;}
+    public int getESQUIVE() {return ESQUIVE;}
+    public int getTAUX_CRITIQUE() {return TAUX_CRITIQUE;}
+    public int getINTELLIGENCE() {return INTELLIGENCE;}
+    
 }
 
 //nom(HP,ATTAQUE,DEFENSE,ESQUIVE,TAUX_CRITIQUE,INTELLIGENCE)
