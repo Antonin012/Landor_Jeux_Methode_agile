@@ -3,8 +3,8 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public class MenuAffichage {
-    public static void main(String[] args) {
-        try (BufferedReader br = new BufferedReader(new FileReader("../../res/ascii-art/menu.txt"))) {
+    public void affichage() {
+        try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/menu.txt"))) {
             String line;
             System.out.print("\033[H\033[2J");
             while ((line = br.readLine()) != null) {
