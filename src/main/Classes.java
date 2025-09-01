@@ -1,5 +1,7 @@
+package main;
+
 public enum Classes {
-    Archer(0,0,0,0,0,0),Chevalier(0,0,0,0,0,0),Mage(0,0,0,0,0,0),Voleur(0,0,0,0,0,0);
+    Archer(80,40,10,30,50,0),Chevalier(100,30,30,15,30,0),Mage(120,10,10,30,40,40),Voleur(80,20,15,50,30,0);
 
     private int HP;
     private int ATTAQUE;
