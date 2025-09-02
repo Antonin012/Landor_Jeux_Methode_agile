@@ -1,7 +1,8 @@
 package main;
 
+import java.util.Random;
 import java.util.Scanner;
-
+import java.util.random.*;
 public class Main {
     public static void main(String[] args) {
         System.out.println(System.getProperty("user.dir"));
@@ -32,17 +33,52 @@ public class Main {
         scanner_Nom.close();
 
         Personnage perso = new Personnage(nom,"Archer");
+        
         switch (nombre) {
             case 1:
                 perso = new Personnage(nom,"Archer");
+                break;
             case 2:
                 perso = new Personnage(nom,"Chevalier");
+                break;
             case 3:
                 perso = new Personnage(nom,"Mage");
+                break;
             case 4:
                 perso = new Personnage(nom,"Voleur");
-            break;
+                break;
         }
+
+       
+
+        Personnage boss1 = new Personnage("roger", "Archer");
+
+        // afficher ascii boss1
+        System.err.println("ici");
+        Boss1Affichage.AffichageBoss();
+        // afficher dialogue boss1
+        System.err.println("here");
+        Boss1Affichage.AffichageDialogueBoss();
+        // clear
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        //afficher boss
+        Boss1Affichage.AffichageBoss();
+
+        // afficher perso
+
+        while(boss1.getHp() != 0 || perso.getHp() != 0) {
+        // afficher ascii combat
+        // ask joueur compétence
+
+        // faire les dégats
+        //clear le while
+        }
+
     }
 }
 
