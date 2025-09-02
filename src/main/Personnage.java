@@ -16,6 +16,8 @@ public class Personnage{
     private int xp = 0;
     private int xpmax = 50;
 
+    private int gold;
+
     public Personnage(String nom,String classe){
         this.nom = nom;
         this.classe = classe;
@@ -40,6 +42,7 @@ public class Personnage{
     public int getXp() {return xp;}
     public int getXpmax() {return xpmax;}
     public int getHpMax() {return HpMax;}
+    public int getGold() {return gold;}
 
     public void setAttaque(int attaque) {Attaque = attaque;}
     public void setDefense(int defense) {Defense = defense;}
@@ -51,6 +54,7 @@ public class Personnage{
     public void setXp(int xp) {this.xp = xp;}
     public void setXpmax(int xpmax) {this.xpmax = xpmax;}
     public void setHpMax(int hpMax) {HpMax = hpMax;}
+    public void setGold(int gold) {this.gold = gold;}
 
     public String affichage(){
         return getClasseName() +": HP : " + this.getHp() + ", ATTAQUE : " + this.getAttaque() + ", DEFENSE : " + this.getDefense() + ", ESQUIVE : " + this.getEsquive() + ", TAUX DE CRITIQUE : " + this.getTaux_Critique() + ", INTELLIGENCE : " + this.getIntelligence() + "\n";
