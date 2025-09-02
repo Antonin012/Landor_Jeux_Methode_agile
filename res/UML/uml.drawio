@@ -4,8 +4,32 @@
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="2" value="Vertical Container" style="swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-                    <mxGeometry x="230" y="140" width="200" height="200" as="geometry"/>
+                <mxCell id="5" style="edgeStyle=none;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" target="2">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="300" y="210" as="targetPoint"/>
+                        <mxPoint x="295" y="310" as="sourcePoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="2" value="&quot; enum&quot;&lt;div&gt;Classes&lt;/div&gt;" style="swimlane;whiteSpace=wrap;html=1;startSize=40;" vertex="1" parent="1">
+                    <mxGeometry x="230" y="120" width="130" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="3" value="Personnage" style="swimlane;whiteSpace=wrap;html=1;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" vertex="1" parent="1">
+                    <mxGeometry x="195" y="310" width="195" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="4" value="Personnage(String, String)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;movable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" vertex="1" parent="3">
+                    <mxGeometry x="12.5" y="40" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="6" value="MenuAffichage" style="swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                    <mxGeometry x="640" y="40" width="160" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="7" value="&lt;u&gt;AffichageMenu () : void&lt;/u&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="6">
+                    <mxGeometry y="40" width="150" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="8" value="ShopAffichage" style="swimlane;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+                    <mxGeometry x="640" y="170" width="160" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="9" value="&lt;u&gt;AffichageShop () : void&lt;/u&gt;" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="8">
+                    <mxGeometry x="5" y="40" width="140" height="30" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
