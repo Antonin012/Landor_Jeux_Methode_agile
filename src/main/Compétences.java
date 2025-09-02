@@ -8,8 +8,11 @@ public class Compétences {
         switch (key) {
             case 1:
                 result = Math.round(((0.8 * attackStat) * ((100 - defenseStat) * 0.01)));
-           case 2:
+                return result;
+            case 2:
                 result = attackStat;
+            default:
+                break;
         }
         return result;
     }
