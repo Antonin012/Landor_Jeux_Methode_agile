@@ -10,6 +10,10 @@ public class Personnage{
     private int Esquive;
     private int Taux_Critique;
     private int Intelligence;
+    
+    private int level = 0;
+    private int xp = 0;
+    private int xpmax = 50;
 
     public Personnage(String nom,String classe){
         this.nom = nom;
@@ -30,6 +34,9 @@ public class Personnage{
     public int getIntelligence() {return Intelligence;}
     public String getNom() {return nom;}
     public int getTaux_Critique() {return Taux_Critique;}
+    public int getLevel() {return level;}
+    public int getXp() {return xp;}
+    public int getXpmax() {return xpmax;}
 
     public void setAttaque(int attaque) {Attaque = attaque;}
     public void setDefense(int defense) {Defense = defense;}
@@ -37,4 +44,7 @@ public class Personnage{
     public void setHp(int hp) {Hp = hp;}
     public void setIntelligence(int intelligence) {Intelligence = intelligence;}
     public void setTaux_Critique(int taux_Critique) {Taux_Critique = taux_Critique;}
+    public void setLevel(int level) {this.level = level;}
+    public void setXp(int xp) {this.xp = xp;}
+    public void setXpmax(int xpmax) {this.xpmax = xpmax;}
 }
