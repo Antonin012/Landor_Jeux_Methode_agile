@@ -108,6 +108,7 @@ public class Main {
             System.out.println("Les hp du boss" + boss1.getHp());
             //clear le while
          }
+         
          scanner_Classe.close();
         scanner_Nom.close();
     }
