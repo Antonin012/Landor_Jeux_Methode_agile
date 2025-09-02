@@ -6,6 +6,7 @@ public class Main {
         System.out.println(System.getProperty("user.dir"));
         MenuAffichage.AffichageMenu();
         LoreAffichage.AffichageLore();
+        System.out.println("Veuillez choisir une classe en rentrant son nom en faisant attention a l'orthographe");
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
