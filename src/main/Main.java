@@ -84,33 +84,33 @@ public class Main {
 
         //afficher boss
         
-
+        
         // afficher perso
-
+        
         while(boss1.getHp() > 0 && perso.getHp() > 0) {
-        // afficher ascii combat
-
-        Toolbox.clearScreen();
-
-        System.out.println("HP : " + boss1.getHp());
-        System.out.println();
-        Boss1Affichage.AffichageBoss();
-
+            // afficher ascii combat
+            
+            Toolbox.clearScreen();
+            
+            System.out.println("HP : " + boss1.getHp());
+            System.out.println();
+            Boss1Affichage.AffichageBoss();
+            
             switch (perso.getClasseName()) {
                 case "Archer":
-                    ClassesAffichageCombat.archer();
-                    break;
+                ClassesAffichageCombat.archer();
+                break;
                 case "Chevalier":
-                    ClassesAffichageCombat.chevalier();
-                    break;
+                ClassesAffichageCombat.chevalier();
+                break;
                 case "Mage":
-                    ClassesAffichageCombat.mage();
-                    break;
+                ClassesAffichageCombat.mage();
+                break;
                 case "Voleur":
-                    ClassesAffichageCombat.voleur();
-                    break;
+                ClassesAffichageCombat.voleur();
+                break;
                 default:
-                    break;
+                break;
             }
             // ask joueur compétence
             Scanner scannerCompetence = new Scanner(System.in);
@@ -125,25 +125,26 @@ public class Main {
             
             // faire les dégats
             long damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss1.getDefense(), boss1.getEsquive());
-
+            
             
             boss1.setHp(Math.toIntExact(boss1.getHp() - damage));
             System.out.println("Vous avez fait " + damage + " points de dégat.");
-
+            
             Toolbox.wait(3000);
-
-         }
-         
+            
+        }
+        
+        perso.setXp(51);
+        if(changement_de_level(perso)){
+            amelioration_de_stat(perso);
+        }
+        
         Toolbox.clearScreen();
         System.out.println("Bravo ! Vous venez de terminer le jeu");
         System.out.println();
         System.out.println("Aurevoir.");
     
         
-        perso.setXp(51);
-        if(changement_de_level(perso)){
-            amelioration_de_stat(perso);
-        }
         scanner_Classe.close();
         scanner_Nom.close();
         
