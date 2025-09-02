@@ -1,5 +1,12 @@
 package main;
 
+
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.math.BigDecimal;
+
 public enum Classes {
     Archer(80,40,10,30,50,0),Chevalier(100,30,30,15,30,0),Mage(120,10,10,30,40,40),Voleur(80,20,15,50,30,0);
 
@@ -25,7 +32,45 @@ public enum Classes {
     public int getESQUIVE() {return ESQUIVE;}
     public int getTAUX_CRITIQUE() {return TAUX_CRITIQUE;}
     public int getINTELLIGENCE() {return INTELLIGENCE;}
-    
+
+    public static String affichage() {
+
+        
+
+
+        int perso = 1;
+        String text = "";
+        for (Classes classe: Classes.values()) {
+            
+        text += ascii_perso(perso) + classe +": HP:" + classe.getHP() + ", ATTAQUE:" + "DEFENSE:" + classe.getDEFENSE() + ", ESQUIVE" + classe.getESQUIVE() + ", TAUX DE CRITIQUE" + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE" + classe.getINTELLIGENCE() + "\n";
+        
+            perso++;
+        }
+        return text;
+    }
+        
+    public static String ascii_perso(int nb){
+        String text = "";
+        String VEHICULES = Integer.toString(nb);
+
+
+        try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/"+nb+".txt"))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                //int milieu = 1 ;
+                //if (milieu == 6){}
+                text += line + "\n";   // affiche la ligne
+                try {
+                    Thread.sleep(5);      // délai 100 ms avant la ligne suivante
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return text;
+    }
 }
 
 //nom(HP,ATTAQUE,DEFENSE,ESQUIVE,TAUX_CRITIQUE,INTELLIGENCE)
