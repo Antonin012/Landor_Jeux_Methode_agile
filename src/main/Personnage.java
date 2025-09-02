@@ -1,6 +1,6 @@
 
 public class Personnage{
-    private static String nom;
+    private String nom;
     private int Hp;
     private int Attaque;
     private int Defense;
@@ -9,7 +9,7 @@ public class Personnage{
     private int Intelligence;
 
     public Personnage(String nom,String classe){
-        Personnage.nom = nom;
+        this.nom = nom;
         this.Hp = Classes.valueOf(classe).getHP();
         this.Attaque = Classes.valueOf(classe).getATTAQUE();
         this.Defense = Classes.valueOf(classe).getDEFENSE();
@@ -33,7 +33,7 @@ public class Personnage{
     public int getIntelligence() {
         return Intelligence;
     }
-    public static String getNom() {
+    public String getNom() {
         return nom;
     }
     public int getTaux_Critique() {
