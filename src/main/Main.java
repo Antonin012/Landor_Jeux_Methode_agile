@@ -4,7 +4,11 @@ import java.util.Scanner;
 
 import javax.swing.plaf.metal.MetalBorders.ToolBarBorder;
 import javax.tools.Tool;
+
 public class Main {
+
+    static int ARGENT_BASE = 50;
+    static int XP_GAGNER = 51;
     public static void main(String[] args) {
         Toolbox.clearScreen();
         
@@ -134,7 +138,10 @@ public class Main {
             
         }
         
-        perso.setXp(51);
+        perso.setGold(ARGENT_BASE);
+        interlude(perso);
+
+        perso.setXp(XP_GAGNER);
         if(changement_de_level(perso)){
             amelioration_de_stat(perso);
         }
@@ -205,12 +212,76 @@ public class Main {
 
     public static boolean changement_de_level(Personnage perso){
         if (perso.getXp()>=perso.getXpmax()) {
-            int ancienLevel = perso.getLevel();
-            perso.setLevel(1+ancienLevel);
+            perso.setLevel(1+perso.getLevel());
             System.out.println("Bravo tu viens de passer un niveau tu es maintenant niveau "+ perso.getLevel());
+            System.out.println("Tu as recu 20 gold en bonus pour ton passage de niveau");
+            perso.setGold(perso.getGold()+20);
             return true;
         } else {
             return false;
         }
     }
+
+
+    public static void interlude(Personnage perso){
+        System.out.println("voulez vous allez allez au shop ? si oui appuyer sur y sinon une autre touche");
+
+        Scanner scanner_Shop = new Scanner(System.in);
+        String caratere_shop = "";
+        char a = scanner_Shop.next().charAt(0);
+
+        if (a == 'y') {
+            shop(perso);
+        } else {
+            System.out.println("Non ? Alors à l'aventure !");
+        }
+    }
+
+
+    public static void shop(Personnage perso){
+        ShopAffichage.AffichageShop();
+        System.out.println("Que voulez acheter ?");
+        System.out.println("1: petite potion de soins(25 de santé) ----> coût 15 golds");
+        System.out.println("2: grande potion de soins(50 de santé) ----> coût 25 golds");
+
+        int shop;
+        Scanner scanner_Shop = new Scanner(System.in);
+        while (true) {
+            if (scanner_Shop.hasNextInt()) {
+                shop = scanner_Shop.nextInt();
+                if(shop<3 && shop>0){
+                    break;
+                } else {
+                    System.out.println("Veuillez entré le numéro de l'objet que vous voulez acheter");
+                }
+            }
+        }
+            
+        switch (shop) {
+            case 1 :
+                if (perso.getGold()>=15) {
+                    perso.setGold(perso.getGold()-15);
+                    if (perso.getHp()+25<=perso.getHpMax()) {
+                        perso.setHp(perso.getHpMax());
+                } else {
+                    perso.setHp(perso.getHp()+25);
+                }
+            }
+            break;
+            case 2 :  
+                if (perso.getGold()>=25) {
+                    perso.setGold(perso.getGold()-15);
+                    if (perso.getHp()+50<=perso.getHpMax()) {
+                        perso.setHp(perso.getHpMax());
+                } else {
+                    perso.setHp(perso.getHp()+50);
+                }
+            }
+            break;
+        }        
+
+
+
+    }
+
 }

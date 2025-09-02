@@ -6,7 +6,7 @@ import java.io.IOException;
 
 public class ShopAffichage {
         public static void AffichageShop() {
-        try (BufferedReader br = new BufferedReader(new FileReader("../../res/ascii-art/shop.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/shop.txt"))) {
             String line;
             while ((line = br.readLine()) != null) {
                 System.out.println(line);
