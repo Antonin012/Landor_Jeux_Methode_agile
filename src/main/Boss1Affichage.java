@@ -6,6 +6,7 @@ import java.io.IOException;
 
 public class Boss1Affichage {
     public static void AffichageBoss() {
+        System.out.println();
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/boss1.txt"))) {
             String line;
             while ((line = br.readLine()) != null) {

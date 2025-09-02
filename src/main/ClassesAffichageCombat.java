@@ -8,7 +8,7 @@ public class ClassesAffichageCombat{
     public static void archer() {
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/MenuCombatArcher.txt"))) {
             String line;
-            System.out.print("\033[H\033[2J");
+            //System.out.print("\033[H\033[2J");
             while ((line = br.readLine()) != null) {
                 System.out.println(line);   // affiche la ligne
                 try {
@@ -25,7 +25,7 @@ public class ClassesAffichageCombat{
     public static void chevalier() {
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/MenuCombatChevalier.txt"))) {
             String line;
-            System.out.print("\033[H\033[2J");
+            //System.out.print("\033[H\033[2J");
             while ((line = br.readLine()) != null) {
                 System.out.println(line);   // affiche la ligne
                 try {
@@ -42,7 +42,7 @@ public class ClassesAffichageCombat{
     public static void mage() {
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/MenuCombatMage.txt"))) {
             String line;
-            System.out.print("\033[H\033[2J");
+            //System.out.print("\033[H\033[2J");
             while ((line = br.readLine()) != null) {
                 System.out.println(line);   // affiche la ligne
                 try {
@@ -59,7 +59,7 @@ public class ClassesAffichageCombat{
     public static void voleur() {
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/MenuCombatVoleur.txt"))) {
             String line;
-            System.out.print("\033[H\033[2J");
+            //System.out.print("\033[H\033[2J");
             while ((line = br.readLine()) != null) {
                 System.out.println(line);   // affiche la ligne
                 try {

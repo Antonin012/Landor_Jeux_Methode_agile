@@ -8,7 +8,7 @@ public class MenuAffichage {
     public static void AffichageMenu() {
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/menu.txt"))) {
             String line;
-            System.out.print("\033[H\033[2J");
+           // System.out.print("\033[H\033[2J");
             while ((line = br.readLine()) != null) {
                 System.out.println(line);   // affiche la ligne
                 try {

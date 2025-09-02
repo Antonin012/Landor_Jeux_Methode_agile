@@ -6,6 +6,9 @@ import java.io.IOException;
 
 public class LoreAffichage {
     public static void AffichageLore() {
+        
+        Toolbox.clearScreen();
+
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/lore/intro"))) {
             String line;
             System.out.print("\033[H\033[2J");
