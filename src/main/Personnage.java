@@ -3,6 +3,7 @@ package main;
 
 public class Personnage{
     private String nom;
+    private String classe;
     private int Hp;
     private int Attaque;
     private int Defense;
@@ -12,6 +13,7 @@ public class Personnage{
 
     public Personnage(String nom,String classe){
         this.nom = nom;
+        this.classe = classe;
         this.Hp = Classes.valueOf(classe).getHP();
         this.Attaque = Classes.valueOf(classe).getATTAQUE();
         this.Defense = Classes.valueOf(classe).getDEFENSE();
@@ -20,25 +22,12 @@ public class Personnage{
         this.Intelligence = Classes.valueOf(classe).getINTELLIGENCE();
     }
     
-    public int getAttaque() {
-        return Attaque;
-    }
-    public int getDefense() {
-        return Defense;
-    }
-    public int getEsquive() {
-        return Esquive;
-    }
-    public int getHp() {
-        return Hp;
-    }
-    public int getIntelligence() {
-        return Intelligence;
-    }
-    public String getNom() {
-        return nom;
-    }
-    public int getTaux_Critique() {
-        return Taux_Critique;
-    }
+    public String getClasse() {return classe;}
+    public int getAttaque() {return Attaque;}
+    public int getDefense() {return Defense;}
+    public int getEsquive() {return Esquive;}
+    public int getHp() {return Hp;}
+    public int getIntelligence() {return Intelligence;}
+    public String getNom() {return nom;}
+    public int getTaux_Critique() {return Taux_Critique;}
 }
