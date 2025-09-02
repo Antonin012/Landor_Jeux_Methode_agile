@@ -17,7 +17,7 @@ public class Boss1Affichage {
     }
 
      public static void AffichageDialogueBoss() {
-        try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/dialogue/Boss1"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/dialogue/Boss1.txt"))) {
             String line;
             while ((line = br.readLine()) != null) {
                 System.out.println(line);

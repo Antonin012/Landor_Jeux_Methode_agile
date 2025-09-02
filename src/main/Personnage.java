@@ -22,7 +22,7 @@ public class Personnage{
         this.Intelligence = Classes.valueOf(classe).getINTELLIGENCE();
     }
     
-    public String getClasse() {return classe;}
+    public String getClasseName() {return classe;}
     public int getAttaque() {return Attaque;}
     public int getDefense() {return Defense;}
     public int getEsquive() {return Esquive;}

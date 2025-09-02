@@ -72,12 +72,29 @@ public class Main {
 
         while(boss1.getHp() != 0 || perso.getHp() != 0) {
         // afficher ascii combat
+        switch (perso.getClasseName()) {
+            case "Archer":
+                ClassesAffichageCombat.archer();
+                break;
+            case "Chevalier":
+                ClassesAffichageCombat.chevalier();
+                break;
+            case "Mage":
+                ClassesAffichageCombat.mage();
+                break;
+            case "Voleur":
+                ClassesAffichageCombat.voleur();
+                break;
+            default:
+                break;
+        }
         // ask joueur compétence
-
+        break;
         // faire les dégats
         //clear le while
         }
 
     }
 }
+
 
