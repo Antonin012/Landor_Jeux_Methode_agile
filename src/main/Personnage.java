@@ -9,7 +9,7 @@ public class Personnage{
     private int Intelligence;
 
     public Personnage(String nom,String classe){
-        this.nom = nom;
+        Personnage.nom = nom;
         this.Hp = Classes.valueOf(classe).getHP();
         this.Attaque = Classes.valueOf(classe).getATTAQUE();
         this.Defense = Classes.valueOf(classe).getDEFENSE();
@@ -18,4 +18,25 @@ public class Personnage{
         this.Intelligence = Classes.valueOf(classe).getINTELLIGENCE();
     }
     
+    public int getAttaque() {
+        return Attaque;
+    }
+    public int getDefense() {
+        return Defense;
+    }
+    public int getEsquive() {
+        return Esquive;
+    }
+    public int getHp() {
+        return Hp;
+    }
+    public int getIntelligence() {
+        return Intelligence;
+    }
+    public static String getNom() {
+        return nom;
+    }
+    public int getTaux_Critique() {
+        return Taux_Critique;
+    }
 }
