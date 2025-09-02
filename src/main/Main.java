@@ -139,10 +139,77 @@ public class Main {
         System.out.println();
         System.out.println("Aurevoir.");
     
+        
+        perso.setXp(51);
+        if(changement_de_level(perso)){
+            amelioration_de_stat(perso);
+        }
         scanner_Classe.close();
         scanner_Nom.close();
+        
+    }
+    
+    public static void amelioration_de_stat(Personnage perso){
+        System.out.println("Tu vas pouvoir améliorer une de tes statistique afin de devenir plus fort !!");
+        int nb_point_compentence = 0;
+        switch (perso.getLevel()) {
+            case 1,2,3,4,5 -> nb_point_compentence = 2;
+            case 6,7,8,9,10 -> nb_point_compentence = 4;
+            case 11,12,13,14,15 -> nb_point_compentence = 6;
+            case 16,17,18,19,20 -> nb_point_compentence = 8;
+        }
+        System.out.println("Vu que tu viens de passer "+perso.getLevel()+" tu as le droit à "+nb_point_compentence+" point de compétence");
+        System.out.println("Tu peux choisir la ou les statistique a augmenter");
+        System.out.println("Tu actuellement cette répartition de points");
+        System.out.println(perso.affichage());
+        
+        Scanner scanner_Stat = new Scanner(System.in);
+        for(int i = 1 ; i<= nb_point_compentence; i++){
+            System.out.println("Pour ton point de compétence numéro "+i+" quelle compétence veux-tu augmenter ?");
+            int stat;
+            //stat = scanner_Stat.nextInt();
+
+            while (true) {
+                if (scanner_Stat.hasNextInt()) {
+                    stat = scanner_Stat.nextInt();
+                    if(stat<7 && stat>0){
+                        break;
+                    } else {
+                        System.out.println("Veuillez entré le numéro de la statistique");
+                    }
+                } else {
+                    System.out.println("Veuillez entré le numéro de la statistique");
+                    scanner_Stat.next();
+                }
+            }
+            
+            switch (stat) {
+                case 1 ->  perso.setHp(perso.getHp()+1);
+                case 2 ->  perso.setAttaque(perso.getAttaque()+1);
+                case 3 ->  perso.setDefense(perso.getDefense()+1);
+                case 4 ->  perso.setEsquive(perso.getEsquive()+1);
+                case 5 ->  perso.setTaux_Critique(perso.getTaux_Critique()+1);
+                case 6 ->  perso.setIntelligence(perso.getIntelligence()+1);
+            }
+            
+        }   
+        //scanner_Stat.close();
+
+
+        
+        System.out.println(perso.affichage());
+    }
+
+
+
+    public static boolean changement_de_level(Personnage perso){
+        if (perso.getXp()>=perso.getXpmax()) {
+            int ancienLevel = perso.getLevel();
+            perso.setLevel(1+ancienLevel);
+            System.out.println("Bravo tu viens de passer un niveau tu es maintenant niveau "+ perso.getLevel());
+            return true;
+        } else {
+            return false;
+        }
     }
 }
-
-
- 

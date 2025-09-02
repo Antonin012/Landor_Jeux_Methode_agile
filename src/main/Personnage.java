@@ -47,4 +47,8 @@ public class Personnage{
     public void setLevel(int level) {this.level = level;}
     public void setXp(int xp) {this.xp = xp;}
     public void setXpmax(int xpmax) {this.xpmax = xpmax;}
+    
+    public String affichage(){
+        return getClasseName() +": HP : " + this.getHp() + ", ATTAQUE : " + this.getAttaque() + ", DEFENSE : " + this.getDefense() + ", ESQUIVE : " + this.getEsquive() + ", TAUX DE CRITIQUE : " + this.getTaux_Critique() + ", INTELLIGENCE : " + this.getIntelligence() + "\n";
+    }
 }
