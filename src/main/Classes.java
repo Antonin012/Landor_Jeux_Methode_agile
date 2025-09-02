@@ -5,7 +5,6 @@ package main;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.math.BigDecimal;
 
 public enum Classes {
     Archer(80,40,10,30,50,0),Chevalier(100,30,30,15,30,0),Mage(120,10,10,30,40,40),Voleur(80,20,15,50,30,0);
@@ -51,8 +50,6 @@ public enum Classes {
         
     public static String ascii_perso(int nb){
         String text = "";
-        String VEHICULES = Integer.toString(nb);
-
 
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/"+nb+".txt"))) {
             String line;
