@@ -1,8 +1,6 @@
 package main;
 
-import java.util.Random;
 import java.util.Scanner;
-import java.util.random.*;
 public class Main {
     public static void main(String[] args) {
         System.out.println(System.getProperty("user.dir"));
@@ -30,6 +28,7 @@ public class Main {
         Scanner scanner_Nom = new Scanner(System.in);
         String nom = "";
         nom = scanner_Nom.nextLine();
+        scanner_Classe.close();
         scanner_Nom.close();
 
         Personnage perso = new Personnage(nom,"Archer");

@@ -1,7 +1,5 @@
 package main;
 
-import java.lang.Math.*;
-
 public class Compétences {
     public static long attack(int key, int attackStat, int defenseStat) {
         long result = 0;
