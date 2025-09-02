@@ -124,7 +124,7 @@ public class Main {
             }while(nombre>4 || nombre<1);
             
             // faire les dégats
-            long damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss1.getDefense());
+            long damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss1.getDefense(), boss1.getEsquive());
 
             
             boss1.setHp(Math.toIntExact(boss1.getHp() - damage));
