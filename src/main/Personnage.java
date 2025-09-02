@@ -30,4 +30,11 @@ public class Personnage{
     public int getIntelligence() {return Intelligence;}
     public String getNom() {return nom;}
     public int getTaux_Critique() {return Taux_Critique;}
+
+    public void setAttaque(int attaque) {Attaque = attaque;}
+    public void setDefense(int defense) {Defense = defense;}
+    public void setEsquive(int esquive) {Esquive = esquive;}
+    public void setHp(int hp) {Hp = hp;}
+    public void setIntelligence(int intelligence) {Intelligence = intelligence;}
+    public void setTaux_Critique(int taux_Critique) {Taux_Critique = taux_Critique;}
 }
