@@ -23,7 +23,6 @@ public class Main {
             if (n>0) {System.out.println("Veuillez entré le numéro de la classe qui est entre 1 et 4");}
             n++;
         }while(nombre>4 || nombre<1);
-        scanner_Classe.close();
 
         
         System.out.println("Comment voulez-vous vous appelez ?");
@@ -31,10 +30,19 @@ public class Main {
         String nom = "";
         nom = scanner_Nom.nextLine();
         scanner_Nom.close();
-        
-        System.out.println(nom +"\n"+nombre);
-        
 
+        Personnage perso = new Personnage(nom,"Archer");
+        switch (nombre) {
+            case 1:
+                perso = new Personnage(nom,"Archer");
+            case 2:
+                perso = new Personnage(nom,"Chevalier");
+            case 3:
+                perso = new Personnage(nom,"Mage");
+            case 4:
+                perso = new Personnage(nom,"Voleur");
+            break;
+        }
     }
 }
 
