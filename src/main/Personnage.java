@@ -5,6 +5,7 @@ public class Personnage{
     private String nom;
     private String classe;
     private int Hp;
+    private int HpMax;
     private int Attaque;
     private int Defense;
     private int Esquive;
@@ -19,6 +20,7 @@ public class Personnage{
         this.nom = nom;
         this.classe = classe;
         this.Hp = Classes.valueOf(classe).getHP();
+        this.HpMax = Classes.valueOf(classe).getHP();
         this.Attaque = Classes.valueOf(classe).getATTAQUE();
         this.Defense = Classes.valueOf(classe).getDEFENSE();
         this.Esquive = Classes.valueOf(classe).getESQUIVE();
@@ -37,6 +39,7 @@ public class Personnage{
     public int getLevel() {return level;}
     public int getXp() {return xp;}
     public int getXpmax() {return xpmax;}
+    public int getHpMax() {return HpMax;}
 
     public void setAttaque(int attaque) {Attaque = attaque;}
     public void setDefense(int defense) {Defense = defense;}
@@ -47,7 +50,8 @@ public class Personnage{
     public void setLevel(int level) {this.level = level;}
     public void setXp(int xp) {this.xp = xp;}
     public void setXpmax(int xpmax) {this.xpmax = xpmax;}
-    
+    public void setHpMax(int hpMax) {HpMax = hpMax;}
+
     public String affichage(){
         return getClasseName() +": HP : " + this.getHp() + ", ATTAQUE : " + this.getAttaque() + ", DEFENSE : " + this.getDefense() + ", ESQUIVE : " + this.getEsquive() + ", TAUX DE CRITIQUE : " + this.getTaux_Critique() + ", INTELLIGENCE : " + this.getIntelligence() + "\n";
     }

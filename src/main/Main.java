@@ -185,7 +185,7 @@ public class Main {
             }
             
             switch (stat) {
-                case 1 ->  perso.setHp(perso.getHp()+1);
+                case 1 ->  perso.setHpMax(perso.getHpMax()+1);
                 case 2 ->  perso.setAttaque(perso.getAttaque()+1);
                 case 3 ->  perso.setDefense(perso.getDefense()+1);
                 case 4 ->  perso.setEsquive(perso.getEsquive()+1);
