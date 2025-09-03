@@ -128,7 +128,7 @@ public class Main {
             // faire les dégats
             switch (numberCompetence) {
                 case 1, 2:
-                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss1.getDefense(), boss1.getEsquive());
+                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss1.getDefense(), boss1.getEsquive(),perso.getTaux_Critique());
                     boss1.setHp(Math.toIntExact(boss1.getHp() - damage));
                     System.out.println("Vous avez fait " + damage + " points de dégat.");
                     break;
