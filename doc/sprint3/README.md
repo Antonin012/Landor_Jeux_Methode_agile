@@ -1,6 +1,6 @@
-# Sprint 2
+# Sprint 3
 
-#### Scrum Master : Martin LECOESTER
+#### Scrum Master : Maxence Mangin
 
 ## Démo + Planification du sprint suivant
 

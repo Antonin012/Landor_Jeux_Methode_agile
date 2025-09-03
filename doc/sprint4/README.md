@@ -1,6 +1,6 @@
-# Sprint 2
+# Sprint 4
 
-#### Scrum Master : Martin LECOESTER
+#### Scrum Master : Ulysse PETILLON
 
 ## Démo + Planification du sprint suivant
 
