@@ -33,7 +33,7 @@ En priorité, nous devons prendre plus de temps et de personnes afin d'avoir un 
 
 ### Comment améliorer (3 options recommandés)
 
-Il faut une personne qui se dédie à l'avancement du programme princiapal. Il faut également que nous soyons plus réaliste dans les tâches choisies et de ne pas nous surestimer / sous-estimer les efforts nécessaires à l'accomplissement de certaines US.
+Il faut une personne qui se dédie à l'avancement du programme principal. Il faut également que nous soyons plus réaliste dans les tâches choisies et de ne pas nous surestimer / sous-estimer les efforts nécessaires à l'accomplissement de certaines US.
 
 
 ### Quelle action mettons nous en place sur le prochain sprint ?
@@ -41,5 +41,6 @@ Il faut une personne qui se dédie à l'avancement du programme princiapal. Il f
 Concrètement, il faut nommer une personne "Main Master" qui gère la mise en commun des différentes US, lorsqu'elles sont finies.
 
 Mémo
+
 ![](./feuille.webp)
 ![](./post-it.webp)
