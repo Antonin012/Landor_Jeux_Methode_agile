@@ -41,7 +41,7 @@ public class ClassesAffichageCombat{
 
     public static void chevalier() {
 
-        try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/1.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/2.txt"))) {
             String line;
             //System.out.print("\033[H\033[2J");
             while ((line = br.readLine()) != null) {
@@ -75,7 +75,7 @@ public class ClassesAffichageCombat{
 
     public static void mage() {
 
-        try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/1.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/3.txt"))) {
             String line;
             //System.out.print("\033[H\033[2J");
             while ((line = br.readLine()) != null) {
@@ -109,7 +109,7 @@ public class ClassesAffichageCombat{
 
     public static void voleur() {
 
-        try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/1.txt"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/4.txt"))) {
             String line;
             //System.out.print("\033[H\033[2J");
             while ((line = br.readLine()) != null) {

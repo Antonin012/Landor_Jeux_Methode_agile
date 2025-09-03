@@ -7,8 +7,9 @@ public class MonstreAttack {
     public static void AttackBoss(Personnage monster, Personnage perso){
         int rdmKey = (int)(Math.random())*3 + 1;
             if(rdmKey== 1 || rdmKey == 2){
-                damageBoss = Compétences.attack(rdmKey, monster.getAttaque(), perso.getDefense(), perso.getEsquive(), monster.getTaux_Critique());
+                damageBoss = Compétences.attack(rdmKey, monster.getAttaque(), perso.getDefense(), perso.getEsquive(), monster.getTaux_Critique(), perso.getIntelligence());
                 System.out.println("Le Monstre vous a infligé " + damageBoss + " dégats");
+                Toolbox.wait(2000);
                 perso.setHp(Math.toIntExact(perso.getHp()-damageBoss));
             }
             if(rdmKey == 3){
@@ -75,7 +76,7 @@ public class MonstreAttack {
             // faire les dégats
             switch (numberCompetence) {
                 case 1, 2:
-                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss1.getDefense(), boss1.getEsquive(),perso.getTaux_Critique());
+                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss1.getDefense(), boss1.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
                     boss1.setHp(Math.toIntExact(boss1.getHp() - damage));
                     System.out.println("Vous avez fait " + damage + " points de dégat.");
                     break;
@@ -88,11 +89,13 @@ public class MonstreAttack {
                 case 5:
                     boss1.setHp(0);
                     break;
+                case 6:
+                    Main.game_over();
                 default:
                     break;
             }
 
-            MonstreAttack.AttackBoss(boss1, perso);
+            if (boss1.getHp() > 0) MonstreAttack.AttackBoss(boss1, perso);
 
             Toolbox.wait(3000);               
         }
@@ -156,7 +159,7 @@ public class MonstreAttack {
             // faire les dégats
             switch (numberCompetence) {
                 case 1, 2:
-                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss2.getDefense(), boss2.getEsquive(),perso.getTaux_Critique());
+                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss2.getDefense(), boss2.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
                     boss2.setHp(Math.toIntExact(boss2.getHp() - damage));
                     System.out.println("Vous avez fait " + damage + " points de dégat.");
                     break;
@@ -169,11 +172,13 @@ public class MonstreAttack {
                 case 5:
                     boss2.setHp(0);
                     break;
+                case 6:
+                    Main.game_over();
                 default:
                     break;
             }
 
-            MonstreAttack.AttackBoss(boss2, perso);
+            if (boss2.getHp() > 0) MonstreAttack.AttackBoss(boss2, perso);
 
             Toolbox.wait(3000);               
         }
@@ -237,7 +242,7 @@ public class MonstreAttack {
             // faire les dégats
             switch (numberCompetence) {
                 case 1, 2:
-                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss3.getDefense(), boss3.getEsquive(),perso.getTaux_Critique());
+                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss3.getDefense(), boss3.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
                     boss3.setHp(Math.toIntExact(boss3.getHp() - damage));
                     System.out.println("Vous avez fait " + damage + " points de dégat.");
                     break;
@@ -250,11 +255,13 @@ public class MonstreAttack {
                 case 5:
                     boss3.setHp(0);
                     break;
+                case 6:
+                    Main.game_over();
                 default:
                     break;
             }
 
-            MonstreAttack.AttackBoss(boss3, perso);
+            if (boss3.getHp() > 0) MonstreAttack.AttackBoss(boss3, perso);
 
             Toolbox.wait(3000);               
         }
@@ -318,7 +325,7 @@ public class MonstreAttack {
             // faire les dégats
             switch (numberCompetence) {
                 case 1, 2:
-                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss4.getDefense(), boss4.getEsquive(),perso.getTaux_Critique());
+                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss4.getDefense(), boss4.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
                     boss4.setHp(Math.toIntExact(boss4.getHp() - damage));
                     System.out.println("Vous avez fait " + damage + " points de dégat.");
                     break;
@@ -331,11 +338,13 @@ public class MonstreAttack {
                 case 5:
                     boss4.setHp(0);
                     break;
+                case 6:
+                    Main.game_over();
                 default:
                     break;
             }
 
-            MonstreAttack.AttackBoss(boss4, perso);
+            if (boss4.getHp() > 0) MonstreAttack.AttackBoss(boss4, perso);
 
             Toolbox.wait(3000);               
         }
@@ -399,7 +408,7 @@ public class MonstreAttack {
             // faire les dégats
             switch (numberCompetence) {
                 case 1, 2:
-                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss5.getDefense(), boss5.getEsquive(),perso.getTaux_Critique());
+                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss5.getDefense(), boss5.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
                     boss5.setHp(Math.toIntExact(boss5.getHp() - damage));
                     System.out.println("Vous avez fait " + damage + " points de dégat.");
                     break;
@@ -412,11 +421,14 @@ public class MonstreAttack {
                 case 5:
                     boss5.setHp(0);
                     break;
+                case 6:
+                    Main.game_over();
                 default:
                     break;
             }
-
-            MonstreAttack.AttackBoss(boss5, perso);
+            
+            
+            if (boss5.getHp() > 0) MonstreAttack.AttackBoss(boss5, perso);
 
             Toolbox.wait(3000);               
         }

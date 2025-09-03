@@ -85,7 +85,7 @@ public class Main {
        
         MonstreAttack.combatBoss1(boss1, perso);
         
-        if (perso.getHp() == 0) {
+        if (perso.getHp() <= 0) {
             Main.game_over();
         }
 
@@ -99,7 +99,7 @@ public class Main {
         interlude(perso);
         
         MonstreAttack.combatBoss2(boss2, perso);
-        if (perso.getHp() == 0) {
+        if (perso.getHp() <= 0) {
             Main.game_over();
         }
 
@@ -113,7 +113,7 @@ public class Main {
         interlude(perso);
 
         MonstreAttack.combatBoss3(boss3, perso);
-        if (perso.getHp() == 0) {
+        if (perso.getHp() <= 0) {
             Main.game_over();
         }
         Toolbox.clearScreen();
@@ -126,7 +126,7 @@ public class Main {
         interlude(perso);
 
         MonstreAttack.combatBoss4(boss4, perso);
-        if (perso.getHp() == 0) {
+        if (perso.getHp() <= 0) {
             Main.game_over();
         }
         Toolbox.clearScreen();
@@ -139,7 +139,7 @@ public class Main {
         interlude(perso);
 
         MonstreAttack.combatBoss5(boss5, perso);
-        if (perso.getHp() == 0) {
+        if (perso.getHp() <= 0) {
             Main.game_over();
         }
         Toolbox.clearScreen();
@@ -249,7 +249,7 @@ public class Main {
     }
 
     public static void interlude(Personnage perso){
-        System.out.println("voulez vous allez allez au shop ? si oui appuyer sur y sinon une autre touche");
+        System.out.println("voulez vous allez allez au shop ? si oui appuyer sur y puis sur entrée sinon une autre touche (puis entrée)");
 
         Scanner scanner_Shop = new Scanner(System.in);
         String caratere_shop = "";
@@ -280,17 +280,17 @@ public class Main {
                 if(shop<4 && shop>0){
                     break;
                 } else {
-                    System.out.println("Veuillez entré le numéro de l'option que vous voulez choisir");
+                    System.out.println("Veuillez entrer le numéro de l'option que vous voulez choisir");
                 }
             }
         }        
 
         switch (shop) {
             case 1 :
-                shop_Potion(perso);
+                shop_Equipement(perso);
             break;
             case 2 :
-                shop_Equipement(perso);
+                shop_Potion(perso);
             break;
             case 3 :
                 System.out.println("A l'aventure !");
