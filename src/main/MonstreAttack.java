@@ -102,7 +102,7 @@ public class MonstreAttack extends Compétences {
                     boss1.setHp(0);
                     break;
                 case 6:
-                    Main2.game_over(perso);
+                    Main.game_over(perso);
                 default:
                     break;
             }
@@ -113,7 +113,7 @@ public class MonstreAttack extends Compétences {
             Toolbox.wait(2000);               
         }
         perso.addscore(10);
-        Main2.fin_Bonus_Stat(perso);
+        Main.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss2(Personnage boss2, Personnage perso) {
@@ -199,7 +199,7 @@ public class MonstreAttack extends Compétences {
                     boss2.setHp(0);
                     break;
                 case 6:
-                    Main2.game_over(perso);
+                    Main.game_over(perso);
                 default:
                     break;
             }
@@ -211,7 +211,7 @@ public class MonstreAttack extends Compétences {
             Toolbox.wait(2000);               
         }
         perso.addscore(20);
-        Main2.fin_Bonus_Stat(perso);
+        Main.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss3(Personnage boss3, Personnage perso) {
@@ -297,7 +297,7 @@ public class MonstreAttack extends Compétences {
                     boss3.setHp(0);
                     break;
                 case 6:
-                    Main2.game_over(perso);
+                    Main.game_over(perso);
                 default:
                     break;
             }
@@ -308,7 +308,7 @@ public class MonstreAttack extends Compétences {
             Toolbox.wait(2000);               
         }
         perso.addscore(30);
-        Main2.fin_Bonus_Stat(perso);
+        Main.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss4(Personnage boss4, Personnage perso) {
@@ -394,7 +394,7 @@ public class MonstreAttack extends Compétences {
                     boss4.setHp(0);
                     break;
                 case 6:
-                    Main2.game_over(perso);
+                    Main.game_over(perso);
                 default:
                     break;
             }
@@ -405,7 +405,7 @@ public class MonstreAttack extends Compétences {
             Toolbox.wait(2000);               
         }
         perso.addscore(40);
-        Main2.fin_Bonus_Stat(perso);
+        Main.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss5(Personnage boss5, Personnage perso) {
@@ -491,7 +491,7 @@ public class MonstreAttack extends Compétences {
                     boss5.setHp(0);
                     break;
                 case 6:
-                    Main2.game_over(perso);
+                    Main.game_over(perso);
                 default:
                     break;
             }
@@ -503,6 +503,6 @@ public class MonstreAttack extends Compétences {
             Toolbox.wait(2000);               
         }
         perso.addscore(50);
-        Main2.fin_Bonus_Stat(perso);
+        Main.fin_Bonus_Stat(perso);
     }
 }
