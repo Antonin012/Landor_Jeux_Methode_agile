@@ -2,7 +2,7 @@ package main;
 
 import java.util.HashMap;
 
-public class Personnage{
+public class Personnage implements Comparable<Personnage>{
     private String nom;
     private String classe;
     private int Hp;
@@ -16,6 +16,7 @@ public class Personnage{
     private int level = 0;
     private int xp = 0;
     private int xpmax = 50;
+    private int score=0;
 
     private int gold;
 
@@ -61,6 +62,7 @@ public class Personnage{
         this.stat_Object_Attaque = 0;
         this.stat_Object_Protection = 0;
         this.stat_Object_Intelligence = 0;
+        this.score=0;
     }
     
     public String getClasseName() {return classe;}
@@ -90,6 +92,7 @@ public class Personnage{
     public int getStat_Object_Attaque() {return stat_Object_Attaque;}
     public int getStat_Object_Intelligence() {return stat_Object_Intelligence;}
     public int getStat_Object_Protection() {return stat_Object_Protection;}
+    public int get_Score(){return score;}
 
     public void setAttaque(int attaque) {Attaque = attaque;}
     public void setDefense(int defense) {Defense = defense;}
@@ -117,12 +120,23 @@ public class Personnage{
     public void setStat_Object_Intelligence(int stat_Object_Intelligence) {this.stat_Object_Intelligence = stat_Object_Intelligence;}
     public void setStat_Object_Protection(int stat_Object_Protection) {this.stat_Object_Protection = stat_Object_Protection;}
 
+    public void addscore(int scoreToAdd){this.score+=scoreToAdd;}
+
     public String affichage(){
         return getClasseName() +": HP : " + this.getHp() + ", ATTAQUE : " + this.getAttaque() + ", DEFENSE : " + this.getDefense() + ", ESQUIVE : " + this.getEsquive() + ", TAUX DE CRITIQUE : " + this.getTaux_Critique() + ", INTELLIGENCE : " + this.getIntelligence() + "\n";
     }
 
     public String affichageNb(){
         return getClasseName() +": 1 HP : " + this.getHpMax() + ", 2 ATTAQUE : " + this.getAttaque() + ", 3 DEFENSE : " + this.getDefense() + ", 4 ESQUIVE : " + this.getEsquive() + ", 5 TAUX DE CRITIQUE : " + this.getTaux_Critique() + ", 6 INTELLIGENCE : " + this.getIntelligence() + "\n";
+    }
+
+    @Override
+    public int compareTo(Personnage other) {
+        return Integer.compare(other.score, this.score);
+    }
+
+    public String toStringScorboard() {
+        return nom + "," + score;
     }
 
 }

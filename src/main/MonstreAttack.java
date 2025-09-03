@@ -112,6 +112,7 @@ public class MonstreAttack {
 
             Toolbox.wait(2000);               
         }
+        perso.addscore(10);
         Main.fin_Bonus_Stat(perso);
     }
 
@@ -209,6 +210,7 @@ public class MonstreAttack {
 
             Toolbox.wait(2000);               
         }
+        perso.addscore(20);
         Main.fin_Bonus_Stat(perso);
     }
 
@@ -305,6 +307,7 @@ public class MonstreAttack {
 
             Toolbox.wait(2000);               
         }
+        perso.addscore(30);
         Main.fin_Bonus_Stat(perso);
     }
 
@@ -401,6 +404,7 @@ public class MonstreAttack {
 
             Toolbox.wait(2000);               
         }
+        perso.addscore(40);
         Main.fin_Bonus_Stat(perso);
     }
 
@@ -498,6 +502,7 @@ public class MonstreAttack {
 
             Toolbox.wait(2000);               
         }
+        perso.addscore(50);
         Main.fin_Bonus_Stat(perso);
     }
 }

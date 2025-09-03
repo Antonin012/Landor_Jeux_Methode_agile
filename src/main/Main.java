@@ -52,6 +52,13 @@ public class Main {
             }
         });
 
+        Signal.handle(new Signal("TSTP"), new SignalHandler() {
+            @Override
+            public void handle(Signal sig) {
+                //System.out.println("🚫 Ctrl+Z ignoré !");
+            }
+        });
+
         while (true) {
         Toolbox.clearScreen();
         
