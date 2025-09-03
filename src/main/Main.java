@@ -1,5 +1,8 @@
 package main;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.Scanner;
 
 import javax.swing.plaf.metal.MetalBorders.ToolBarBorder;
@@ -73,100 +76,83 @@ public class Main {
        System.out.println();
        Toolbox.clearScreen();
 
-        Personnage boss1 = new Personnage("roger", "Boss1");
+        Personnage boss1 = new Personnage("boss1", "Boss1");
+        Personnage boss2 = new Personnage("boss2", "Boss2");
+        Personnage boss3 = new Personnage("boss3", "Boss3");
+        Personnage boss4 = new Personnage("boss4", "Boss4");
+        Personnage boss5 = new Personnage("boss5", "Boss5");
 
-        // afficher ascii boss1
-        Boss1Affichage.AffichageBoss();
-        System.out.println();
-        // afficher dialogue boss1
-        Boss1Affichage.AffichageDialogueBoss();
-        Toolbox.wait(2500);
-        // clear
-
-        Toolbox.clearScreen();
-
-        //afficher boss
+       
+        MonstreAttack.combatBoss1(boss1, perso);
         
-        
-        // afficher perso
-        
-        while(boss1.getHp() > 0 && perso.getHp() > 0) {
-            // afficher ascii combat
-            
-            Toolbox.clearScreen();
-                        
-            System.out.println("HP : " + boss1.getHp());
-            System.out.println();
-            Boss1Affichage.AffichageBoss();
-
-            System.out.println();
-            System.out.println("Vos HP : " + perso.getHp());
-            
-            switch (perso.getClasseName()) {
-                case "Archer":
-                ClassesAffichageCombat.archer();
-                break;
-                case "Chevalier":
-                ClassesAffichageCombat.chevalier();
-                break;
-                case "Mage":
-                ClassesAffichageCombat.mage();
-                break;
-                case "Voleur":
-                ClassesAffichageCombat.voleur();
-                break;
-                default:
-                break;
-            }
-
-            // ask joueur compétence
-            Scanner scannerCompetence = new Scanner(System.in);
-            int numberCompetence = 0;
-            int n = 0;
-
-            System.out.print("Choissisez une attaque : ");
-            numberCompetence = scannerCompetence.nextInt();       
-            
-            long damage = 0;
-            // faire les dégats
-            switch (numberCompetence) {
-                case 1, 2:
-                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss1.getDefense(), boss1.getEsquive(),perso.getTaux_Critique());
-                    boss1.setHp(Math.toIntExact(boss1.getHp() - damage));
-                    System.out.println("Vous avez fait " + damage + " points de dégat.");
-                    break;
-                case 3 :
-                    Compétences.defenseUp(perso);
-                    System.out.println("Vous augmentez vous défense de 5 points.");
-                    break;
-                case 4:
-                    System.exit(0);
-                case 5:
-                    boss1.setHp(0);
-                    break;
-                default:
-                    break;
-            }
-
-            MonstreAttack.AttackBoss(boss1, perso);
-
-            Toolbox.wait(3000);               
+        if (perso.getHp() == 0) {
+            Main.game_over();
         }
 
         Toolbox.clearScreen();
-
         Compétences.resetdef(perso);
-
         perso.setGold(ARGENT_BASE);
-        interlude(perso);
-
         perso.setXp(XP_GAGNER);
-
+        if(changement_de_level(perso)){
+        amelioration_de_stat(perso);
+        }
+        interlude(perso);
         
+        MonstreAttack.combatBoss2(boss2, perso);
+        if (perso.getHp() == 0) {
+            Main.game_over();
+        }
+
+        Toolbox.clearScreen();
+        Compétences.resetdef(perso);
+        perso.setGold(ARGENT_BASE);
+        perso.setXp(XP_GAGNER);
         if(changement_de_level(perso)){
                 amelioration_de_stat(perso);
         }
-        
+        interlude(perso);
+
+        MonstreAttack.combatBoss3(boss3, perso);
+        if (perso.getHp() == 0) {
+            Main.game_over();
+        }
+        Toolbox.clearScreen();
+        Compétences.resetdef(perso);
+        perso.setGold(ARGENT_BASE);
+        perso.setXp(XP_GAGNER);
+        if(changement_de_level(perso)){
+                amelioration_de_stat(perso);
+        }
+        interlude(perso);
+
+        MonstreAttack.combatBoss4(boss4, perso);
+        if (perso.getHp() == 0) {
+            Main.game_over();
+        }
+        Toolbox.clearScreen();
+        Compétences.resetdef(perso);
+        perso.setGold(ARGENT_BASE);
+        perso.setXp(XP_GAGNER);
+        if(changement_de_level(perso)){
+                amelioration_de_stat(perso);
+        }
+        interlude(perso);
+
+        MonstreAttack.combatBoss5(boss5, perso);
+        if (perso.getHp() == 0) {
+            Main.game_over();
+        }
+        Toolbox.clearScreen();
+        Compétences.resetdef(perso);
+        perso.setGold(ARGENT_BASE);
+        perso.setXp(XP_GAGNER);
+        if(changement_de_level(perso)){
+                amelioration_de_stat(perso);
+        }
+        interlude(perso);
+
+
+
         Toolbox.clearScreen();
         System.out.println("Bravo ! Vous venez de terminer le jeu");
         System.out.println();
@@ -176,6 +162,25 @@ public class Main {
         scanner_Classe.close();
         scanner_Nom.close();
         
+    }
+
+    public static void game_over() {
+        Toolbox.clearScreen();
+        try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/gameover.txt"))) {
+            String line;
+           // System.out.print("\033[H\033[2J");
+            while ((line = br.readLine()) != null) {
+                System.out.println(line);   // affiche la ligne
+                try {
+                    Thread.sleep(50);      // délai 100 ms avant la ligne suivante
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        System.exit(0);
     }
     
     public static void amelioration_de_stat(Personnage perso){
@@ -190,7 +195,7 @@ public class Main {
         System.out.println("Vu que tu viens de passer "+perso.getLevel()+" tu as le droit à "+nb_point_compentence+" point de compétence");
         System.out.println("Tu peux choisir la ou les statistique a augmenter");
         System.out.println("Tu actuellement cette répartition de points");
-        System.out.println(perso.affichageNb());
+        System.out.println(perso.affichage());
         
         Scanner scanner_Stat = new Scanner(System.in);
         for(int i = 1 ; i<= nb_point_compentence; i++){
@@ -213,12 +218,12 @@ public class Main {
             }
             
             switch (stat) {
-                case 1 ->  perso.setHpMax(perso.getHpMax()+1);
-                case 2 ->  perso.setAttaque(perso.getAttaque()+1);
-                case 3 ->  perso.setDefense(perso.getDefense()+1);
-                case 4 ->  perso.setEsquive(perso.getEsquive()+1);
-                case 5 ->  perso.setTaux_Critique(perso.getTaux_Critique()+1);
-                case 6 ->  perso.setIntelligence(perso.getIntelligence()+1);
+                case 1 ->  perso.setHpMax(perso.getHpMax()+5);
+                case 2 ->  perso.setAttaque(perso.getAttaque()+5);
+                case 3 ->  perso.setDefense(perso.getDefense()+5);
+                case 4 ->  perso.setEsquive(perso.getEsquive()+5);
+                case 5 ->  perso.setTaux_Critique(perso.getTaux_Critique()+5);
+                case 6 ->  perso.setIntelligence(perso.getIntelligence()+5);
             }
             
         }   
@@ -226,7 +231,7 @@ public class Main {
 
 
         
-        System.out.println(perso.affichage());
+        System.out.println(perso.affichageNb());
     }
 
 
