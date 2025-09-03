@@ -64,6 +64,12 @@ public class Personnage implements Comparable<Personnage>{
         this.stat_Object_Intelligence = 0;
         this.score=0;
     }
+
+    public Personnage(String nom,String classe,int score){
+        this.nom=nom;
+        this.classe=classe;
+        this.score=score;
+    }
     
     public String getClasseName() {return classe;}
     public int getAttaque() {return Attaque;}
@@ -119,6 +125,7 @@ public class Personnage implements Comparable<Personnage>{
     public void setStat_Object_Attaque(int stat_Object_Attaque) {this.stat_Object_Attaque = stat_Object_Attaque;}
     public void setStat_Object_Intelligence(int stat_Object_Intelligence) {this.stat_Object_Intelligence = stat_Object_Intelligence;}
     public void setStat_Object_Protection(int stat_Object_Protection) {this.stat_Object_Protection = stat_Object_Protection;}
+    public void setScore(int score){this.score=score;}
 
     public void addscore(int scoreToAdd){this.score+=scoreToAdd;}
 
@@ -136,7 +143,7 @@ public class Personnage implements Comparable<Personnage>{
     }
 
     public String toStringScorboard() {
-        return nom + "," + score;
+        return nom + "," + score+","+classe;
     }
 
 }

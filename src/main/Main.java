@@ -141,7 +141,7 @@ public class Main {
         MonstreAttack.combatBoss1(boss1, perso);
         
         if (perso.getHp() <= 0) {
-            Main.game_over();
+            Main.game_over(perso);
         }
 
         Toolbox.clearScreen();
@@ -155,7 +155,7 @@ public class Main {
         
         MonstreAttack.combatBoss2(boss2, perso);
         if (perso.getHp() <= 0) {
-            Main.game_over();
+            Main.game_over(perso);
         }
 
         Toolbox.clearScreen();
@@ -169,7 +169,7 @@ public class Main {
 
         MonstreAttack.combatBoss3(boss3, perso);
         if (perso.getHp() <= 0) {
-            Main.game_over();
+            Main.game_over(perso);
         }
         Toolbox.clearScreen();
         Compétences.resetdef(perso);
@@ -182,7 +182,7 @@ public class Main {
 
         MonstreAttack.combatBoss4(boss4, perso);
         if (perso.getHp() <= 0) {
-            Main.game_over();
+            Main.game_over(perso);
         }
         Toolbox.clearScreen();
         Compétences.resetdef(perso);
@@ -195,7 +195,7 @@ public class Main {
 
         MonstreAttack.combatBoss5(boss5, perso);
         if (perso.getHp() <= 0) {
-            Main.game_over();
+            Main.game_over(perso);
         }
         Toolbox.clearScreen();
         Compétences.resetdef(perso);
@@ -221,7 +221,8 @@ public class Main {
 
 }
 
-    public static void game_over() {
+    public static void game_over(Personnage perso) {
+        Scoarboard.updateLeaderboard(perso);
         Toolbox.clearScreen();
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/gameover.txt"))) {
             String line;
