@@ -18,6 +18,14 @@ public class Personnage{
 
     private int gold;
 
+    private int tps_Bonus_Attaque;
+    private int tps_Bonus_Defense;
+    private int tps_Bonus_Intelligence;
+
+    private int nb_Stat_Bonus_Attaque;
+    private int nb_Stat_Bonus_Defense;
+    private int nb_Stat_Bonus_Intelligence;
+
     public Personnage(String nom,String classe){
         this.nom = nom;
         this.classe = classe;
@@ -28,6 +36,13 @@ public class Personnage{
         this.Esquive = Classes.valueOf(classe).getESQUIVE();
         this.Taux_Critique = Classes.valueOf(classe).getTAUX_CRITIQUE();
         this.Intelligence = Classes.valueOf(classe).getINTELLIGENCE();
+        this.tps_Bonus_Attaque = 0;
+        this.tps_Bonus_Defense = 0;
+        this.tps_Bonus_Intelligence = 0;
+        this.nb_Stat_Bonus_Attaque = 0;
+        this.nb_Stat_Bonus_Defense = 0;
+        this.nb_Stat_Bonus_Intelligence = 0;
+        this.gold = 0;
     }
     
     public String getClasseName() {return classe;}
@@ -43,6 +58,13 @@ public class Personnage{
     public int getXpmax() {return xpmax;}
     public int getHpMax() {return HpMax;}
     public int getGold() {return gold;}
+    public int getTps_Bonus_Attaque() {return tps_Bonus_Attaque;}
+    public int getTps_Bonus_Defense() {return tps_Bonus_Defense;}
+    public int getTps_Bonus_Intelligence() {return tps_Bonus_Intelligence;}
+    public int getNb_Stat_Bonus_Attaque() {return nb_Stat_Bonus_Attaque;}
+    public int getNb_Stat_Bonus_Defense() {return nb_Stat_Bonus_Defense;}
+    public int getNb_Stat_Bonus_Intelligence() {return nb_Stat_Bonus_Intelligence;}
+
 
     public void setAttaque(int attaque) {Attaque = attaque;}
     public void setDefense(int defense) {Defense = defense;}
@@ -55,8 +77,19 @@ public class Personnage{
     public void setXpmax(int xpmax) {this.xpmax = xpmax;}
     public void setHpMax(int hpMax) {HpMax = hpMax;}
     public void setGold(int gold) {this.gold = gold;}
+    public void setTps_Bonus_Attaque(int tps_Bonus_Attaque) {this.tps_Bonus_Attaque = tps_Bonus_Attaque;}
+    public void setTps_Bonus_Defense(int tps_Bonus_Defense) {this.tps_Bonus_Defense = tps_Bonus_Defense;}
+    public void setTps_Bonus_Intelligence(int tps_Bonus_Intelligence) {this.tps_Bonus_Intelligence = tps_Bonus_Intelligence;}
+    public void setNb_Stat_Bonus_Attaque(int nb_Stat_Bonus_Attaque) {this.nb_Stat_Bonus_Attaque = nb_Stat_Bonus_Attaque;}
+    public void setNb_Stat_Bonus_Defense(int nb_Stat_Bonus_Defense) {this.nb_Stat_Bonus_Defense = nb_Stat_Bonus_Defense;}
+    public void setNb_Stat_Bonus_Intelligence(int nb_Stat_Bonus_Intelligence) {this.nb_Stat_Bonus_Intelligence = nb_Stat_Bonus_Intelligence;}
 
     public String affichage(){
         return getClasseName() +": HP : " + this.getHp() + ", ATTAQUE : " + this.getAttaque() + ", DEFENSE : " + this.getDefense() + ", ESQUIVE : " + this.getEsquive() + ", TAUX DE CRITIQUE : " + this.getTaux_Critique() + ", INTELLIGENCE : " + this.getIntelligence() + "\n";
     }
+
+    public String affichageNb(){
+        return getClasseName() +": 1 HP : " + this.getHpMax() + ", 2 ATTAQUE : " + this.getAttaque() + ", 3 DEFENSE : " + this.getDefense() + ", 4 ESQUIVE : " + this.getEsquive() + ", 5 TAUX DE CRITIQUE : " + this.getTaux_Critique() + ", 6 INTELLIGENCE : " + this.getIntelligence() + "\n";
+    }
+
 }
