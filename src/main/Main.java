@@ -8,11 +8,24 @@ import java.util.Scanner;
 
 import javax.swing.plaf.metal.MetalBorders.ToolBarBorder;
 import javax.tools.Tool;
+
+import sun.misc.Signal;
+import sun.misc.SignalHandler;
 public class Main {
     static int ARGENT_BASE = 50;
     static int XP_GAGNER = 51;
 
     public static void main(String[] args) {
+
+        Signal.handle(new Signal("INT"), new SignalHandler() {
+            @Override
+            public void handle(Signal sig) {
+                System.out.println("🚫 Ctrl+C ignoré !");
+                // ici tu peux choisir d'arrêter proprement ou ignorer
+            }
+        });
+
+        while (true) {
         Toolbox.clearScreen();
         
         MenuAffichage.AffichageMenu();
@@ -171,6 +184,8 @@ public class Main {
         scanner_Nom.close();
         
     }
+
+}
 
     public static void game_over() {
         Toolbox.clearScreen();
