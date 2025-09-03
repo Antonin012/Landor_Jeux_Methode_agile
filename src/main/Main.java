@@ -252,7 +252,7 @@ public class Main {
         System.out.println("Vu que tu viens de passer "+perso.getLevel()+" tu as le droit à "+nb_point_compentence+" point de compétence");
         System.out.println("Tu peux choisir la ou les statistique a augmenter");
         System.out.println("Tu actuellement cette répartition de points");
-        System.out.println(perso.affichage());
+        System.out.println(perso.affichageNb());
         
         int stat=1;
         Scanner scanner_Stat = new Scanner(System.in);
