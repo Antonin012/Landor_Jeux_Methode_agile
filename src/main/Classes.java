@@ -58,7 +58,7 @@ public enum Classes {
             if(nb>4){
                 return text;
             } else {
-                String stats = classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";
+                String stats = classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + ", DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";
                 text += ascii_perso(perso,stats,milieu);/**classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";**/
             }
             milieu++;
