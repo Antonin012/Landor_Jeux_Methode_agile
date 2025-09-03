@@ -420,79 +420,135 @@ public class Main {
             case 1:
                 if (perso.getGold()>=15) {
                     perso.setGold(perso.getGold()-15);
-                    perso.setAttaque(perso.getAttaque()+15);
+                    if (perso.getobject_Attaque()) {
+                        if (perso.getStat_Object_Attaque()==15) {
+                            System.out.println("Tu as déjà un objet d'attaque qui augmente l'attaque de 15");
+                        } else {
+                            int new_attaque=perso.getAttaque()+15;
+                            System.out.println("Tu viens de gagner en attaque en passant de "+ perso.getAttaque() + " à " + new_attaque);
+                            perso.setAttaque(new_attaque);
+                        }
+                    } else {
+                        perso.setAttaque(perso.getAttaque()+15);
+                    }
                     perso.affichage();
                     shop_Equipement(perso);
-
                 }
             break;
             case 2:
                 if (perso.getGold()>=30) {
                     perso.setGold(perso.getGold()-30);
-                    perso.setAttaque(perso.getAttaque()+25);
+                    if (perso.getobject_Attaque()) {
+                        if (perso.getStat_Object_Attaque()==25) {
+                            System.out.println("Tu as déjà un objet d'attaque qui augmente l'attaque de 25");
+                        } else {
+                            int new_attaque=perso.getAttaque()+(25-15);
+                            System.out.println("Tu viens de gagner en attaque en passant de "+ perso.getAttaque() + " à " + new_attaque);
+                            perso.setAttaque(new_attaque);
+                        }
+                    } else {
+                        perso.setAttaque(perso.getAttaque()+25);
+                    }
                     perso.affichage();
                     shop_Equipement(perso);
-
                 }
             break;
             case 3:
                 if (perso.getGold()>=20) {
                     perso.setGold(perso.getGold()-20);
-                    perso.setDefense(perso.getDefense()+15);
+                    if (perso.getobject_Protection()) {
+                        if (perso.getStat_Object_Protection()==15) {
+                            System.out.println("Tu as déjà un objet de defense qui augmente la defense de 15");
+                        } else {
+                            int new_attaque=perso.getDefense()+15;
+                            System.out.println("Tu viens de gagner en defense en passant de "+ perso.getDefense() + " à " + new_attaque);
+                            perso.setDefense(new_attaque);
+                        }
+                    } else {
+                        perso.setDefense(perso.getDefense()+15);
+                    }
                     perso.affichage();
                     shop_Equipement(perso);
-
-
                 }
             break;
             case 4:
                 if (perso.getGold()>=30) {
                     perso.setGold(perso.getGold()-30);
-                    perso.setDefense(perso.getDefense()+25);
+                    if (perso.getobject_Protection()) {
+                        if (perso.getStat_Object_Protection()==25) {
+                            System.out.println("Tu as déjà un objet de defense qui augmente la defense de 25");
+                        } else {
+                            int new_attaque=perso.getDefense()+(25-15);
+                            System.out.println("Tu viens de gagner en defense en passant de "+ perso.getDefense() + " à " + new_attaque);
+                            perso.setDefense(new_attaque);
+                        }
+                    } else {
+                        perso.setDefense(perso.getDefense()+15);
+                    }
                     perso.affichage();
                     shop_Equipement(perso);
-                    
-
                 }
             break;
             case 5:
                 if (perso.getGold()>=20) {
                     perso.setGold(perso.getGold()-20);
-                    perso.setIntelligence(perso.getIntelligence()+15);
+                    if (perso.getobject_Intelligence()) {
+                        if (perso.getStat_Object_Intelligence()==15) {
+                            System.out.println("Tu as déjà un objet d'intelligence qui augmente l'intelligence de 15");
+                        } else {
+                            int new_attaque=perso.getIntelligence()+15;
+                            System.out.println("Tu viens de gagner en intelligence en passant de "+ perso.getIntelligence() + " à " + new_attaque);
+                            perso.setIntelligence(new_attaque);
+                        }
+                    } else {
+                        perso.setIntelligence(perso.getIntelligence()+15);
+                    }
                     perso.affichage();
                     shop_Equipement(perso);
-                    
-
                 }
             break;
             case 6:
                 if (perso.getGold()>=30) {
                     perso.setGold(perso.getGold()-30);
-                    perso.setIntelligence(perso.getIntelligence()+25);
+                    if (perso.getobject_Intelligence()) {
+                        if (perso.getStat_Object_Intelligence()==25) {
+                            System.out.println("Tu as déjà un objet d'intelligence qui augmente l'intelligence de 25");
+                        } else {
+                            int new_attaque=perso.getIntelligence()+(25-15);
+                            System.out.println("Tu viens de gagner en intelligence en passant de "+ perso.getIntelligence() + " à " + new_attaque);
+                            perso.setIntelligence(new_attaque);
+                        }
+                    } else {
+                        perso.setIntelligence(perso.getIntelligence()+25);
+                    }
                     perso.affichage();
                     shop_Equipement(perso);
-                    
-
                 }
             break;
             case 7:
                 if (perso.getGold()>=25) {
                     perso.setGold(perso.getGold()-25);
-                    perso.setEsquive(perso.getEsquive()+15);
+                    if (perso.getobject_Esquive()) {
+                        System.out.println("Tu as deja un object qui augmente l'esquive de 15");
+                    } else {
+                        System.out.println("Tu viens de gagner en esquive en passant de "+ perso.getEsquive() + " à " + 15);
+                        perso.setEsquive(perso.getEsquive()+15);
+                    }
                     perso.affichage();
                     shop_Equipement(perso);
-                    
-
                 }
             break;
             case 8:
                 if (perso.getGold()>=25) {
                     perso.setGold(perso.getGold()-25);
-                    perso.setTaux_Critique(perso.getTaux_Critique()+15);
+                    if (perso.getobject_Taux_Critique()) {
+                        System.out.println("Tu as deja un object qui augmente le Taux de critique de 15");
+                    } else {
+                        System.out.println("Tu viens de gagner en Taux de critique en passant de "+ perso.getTaux_Critique() + " à " + 15);
+                        perso.setTaux_Critique(perso.getTaux_Critique()+15);
+                    }
                     perso.affichage();
                     shop_Equipement(perso);
-                    
-
                 }
             break;
             case 9:
