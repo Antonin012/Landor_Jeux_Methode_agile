@@ -18,19 +18,20 @@ tout ce qu'on a codé s'est partiellement bien passé, la correction de bug, auc
 
 #### Qu'est ce qu'il s'est parfaitement bien passé pendant le sprint (démo, rétro, organisation, répartition des US, répartition des taches, prédictibilité, technique, git, java, ide, etc.)
 
-java, démo, organisation, git
+java, organisation, git
 #### Qu’est-ce qui m'a irrité ? dérangé ?
 
 ## PDCA
 
 ### Quel sujet souhaitons nous améliorer ? (1 seul)
-
+La démo car nous n'avons pas apporter de nouveau contenue par rapport au sprint dernier vu que nous n'avions fait que des modif en back et du correctif de bug
 
 ### Comment améliorer (3 options recommandés)
-
+une meilleure gestion des US sur les différent sprint
+évitez de tous se concentré sur un meme type de tâche
 
 ### Quelle action mettons nous en place sur le prochain sprint ?
-
+Une meilleur répartition des types d'US afin de faire du nouveau contenu et du correctif en meme temps 
 
 
 Mémo
