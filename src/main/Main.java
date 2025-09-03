@@ -8,7 +8,7 @@ import javax.tools.Tool;
 public class Main {
 
     static int ARGENT_BASE = 50;
-    static int XP_GAGNER = 51;
+    static int XP_GAGNER = 1;
     public static void main(String[] args) {
         Toolbox.clearScreen();
         
@@ -169,7 +169,7 @@ public class Main {
         System.out.println("Vu que tu viens de passer "+perso.getLevel()+" tu as le droit à "+nb_point_compentence+" point de compétence");
         System.out.println("Tu peux choisir la ou les statistique a augmenter");
         System.out.println("Tu actuellement cette répartition de points");
-        System.out.println(perso.affichage());
+        System.out.println(perso.affichageNb());
         
         Scanner scanner_Stat = new Scanner(System.in);
         for(int i = 1 ; i<= nb_point_compentence; i++){
@@ -231,25 +231,67 @@ public class Main {
         char a = scanner_Shop.next().charAt(0);
 
         if (a == 'y') {
-            shop(perso);
+            shop_Menu(perso);
         } else {
             System.out.println("Non ? Alors à l'aventure !");
         }
     }
 
 
-    public static void shop(Personnage perso){
+    public static void shop_Menu(Personnage perso){
         ShopAffichage.AffichageShop();
-        System.out.println("Que voulez acheter ?");
-        System.out.println("1: petite potion de soins(25 de santé) ----> coût 15 golds");
-        System.out.println("2: grande potion de soins(50 de santé) ----> coût 25 golds");
-
+        
+        System.out.println("Bienvenue dans le shop aventurier !");
+        System.out.println("Que voulez vous acheter ?");
+        System.out.println("1: Potion (soin ou amélioration de statistique temporaire 3 combats)");
+        System.out.println("2: Equipement (amelioration de statistique permanente)");
+        System.out.println("3: Retour à l'aventure");
+        
         int shop;
         Scanner scanner_Shop = new Scanner(System.in);
         while (true) {
             if (scanner_Shop.hasNextInt()) {
                 shop = scanner_Shop.nextInt();
-                if(shop<3 && shop>0){
+                if(shop<4 && shop>0){
+                    break;
+                } else {
+                    System.out.println("Veuillez entré le numéro de l'option que vous voulez choisir");
+                }
+            }
+        }        
+
+        switch (shop) {
+            case 1 :
+                shop_Potion(perso);
+            break;
+            case 2 :
+                shop_Equipement(perso);
+            break;
+            case 3 :
+                System.out.println("A l'aventure !");
+            break;
+        }
+
+
+    }
+
+    public static void shop_Potion(Personnage perso){
+
+        System.out.print("Vous avez " + perso.getGold() + " golds et ces statistiques :"+ perso.affichage());
+        System.out.println("Que voulez acheter ?");
+        System.out.println("1: petite potion de soins(25 de santé) ----> coût 15 golds");
+        System.out.println("2: grande potion de soins(50 de santé) ----> coût 25 golds");
+        System.out.println("3: potion de Force(Augente de 40 l'attaque) ----> coût 20 golds");
+        System.out.println("4: potion de Defensee(Augente de 40 la defense) ----> coût 20 golds");
+        System.out.println("5: potion d'intelligence(Augente de 40 l'intelligence) ----> coût 20 golds");
+        System.out.println("6: retour dans le choix du shop");
+
+        int shop_Potion;
+        Scanner scanner_Shop_Potion = new Scanner(System.in);
+        while (true) {
+            if (scanner_Shop_Potion.hasNextInt()) {
+                shop_Potion = scanner_Shop_Potion.nextInt();
+                if(shop_Potion<7 && shop_Potion>0){
                     break;
                 } else {
                     System.out.println("Veuillez entré le numéro de l'objet que vous voulez acheter");
@@ -257,7 +299,7 @@ public class Main {
             }
         }
             
-        switch (shop) {
+        switch (shop_Potion) {
             case 1 :
                 if (perso.getGold()>=15) {
                     perso.setGold(perso.getGold()-15);
@@ -278,10 +320,139 @@ public class Main {
                 }
             }
             break;
-        }        
-
-
-
+            case 3 :  
+                if (perso.getGold()>=20) {
+                    perso.setGold(perso.getGold()-20);
+                    perso.setNb_Stat_Bonus_Attaque(40);
+                    perso.setAttaque(perso.getAttaque()+40);
+                    perso.setTps_Bonus_Attaque(3);
+                }
+            break;
+            case 4 :  
+                if (perso.getGold()>=20) {
+                    perso.setGold(perso.getGold()-20);
+                    perso.setNb_Stat_Bonus_Defense(40);
+                    perso.setDefense(perso.getDefense()+40);
+                    perso.setTps_Bonus_Defense(3);
+                }
+            break;
+            case 5 :  
+                if (perso.getGold()>=20) {
+                    perso.setGold(perso.getGold()-20);
+                    perso.setNb_Stat_Bonus_Intelligence(40);
+                    perso.setIntelligence(perso.getIntelligence()+40);
+                    perso.setTps_Bonus_Intelligence(3);
+                }
+            break;
+            case 6 :
+                shop_Menu(perso);
+            break;
+            
+        }
     }
 
+    public static void shop_Equipement(Personnage perso){
+        System.out.print("Vous avez " + perso.getGold() + " golds et ces statistiques :"+ perso.affichage());
+        System.out.println("Que voulez acheter ?");
+        System.out.println("1: Epée en bois(augmente de 15 l'attaque) ----> coût 20 golds");
+        System.out.println("2: Epée en fer(augmente de 25 l'attaque) ----> coût 30 golds");
+        System.out.println("3: Armure en cuir(augmente de 15 la defense) ----> coût 20 golds");
+        System.out.println("4: Armure en plaque(augmente de 25 la defense) ----> coût 30 golds");
+        System.out.println("5: Livre Ancien(augmente de 15 l'intellignece) ----> coût 20 golds");
+        System.out.println("6: Grimoire Antique(augmente de 25 l'intellignece) ----> coût 30 golds");
+        System.out.println("7: Equipement d'étirement(augmente de 15 l'esquive) ----> coût 25 golds");
+        System.out.println("8: Equipement de précision(augmente de 15 le Taux de Critique) ----> coût 25 golds");
+        System.out.println("9: Retour dans le choix du shop");
+
+        int shop_Equipement;
+        Scanner scanner_Shop_Equipement = new Scanner(System.in);
+        while (true) {
+            if (scanner_Shop_Equipement.hasNextInt()) {
+                shop_Equipement = scanner_Shop_Equipement.nextInt();
+                if(shop_Equipement<10 && shop_Equipement>0){
+                    break;
+                } else {
+                    System.out.println("Veuillez entré le numéro de l'objet que vous voulez acheter");
+                }
+            }
+        }
+        switch (shop_Equipement) {
+            case 1:
+                if (perso.getGold()>=15) {
+                    perso.setGold(perso.getGold()-15);
+                        perso.setAttaque(perso.getAttaque()+15);
+                }
+            break;
+            case 2:
+                if (perso.getGold()>=30) {
+                    perso.setGold(perso.getGold()-30);
+                        perso.setAttaque(perso.getAttaque()+25);
+                }
+            break;
+            case 3:
+                if (perso.getGold()>=20) {
+                    perso.setGold(perso.getGold()-20);
+                        perso.setDefense(perso.getDefense()+15);
+                }
+            break;
+            case 4:
+                if (perso.getGold()>=30) {
+                    perso.setGold(perso.getGold()-30);
+                        perso.setDefense(perso.getDefense()+25);
+                }
+            break;
+            case 5:
+                if (perso.getGold()>=20) {
+                    perso.setGold(perso.getGold()-20);
+                        perso.setIntelligence(perso.getIntelligence()+15);
+                }
+            break;
+            case 6:
+                if (perso.getGold()>=30) {
+                    perso.setGold(perso.getGold()-30);
+                        perso.setIntelligence(perso.getIntelligence()+25);
+                }
+            break;
+            case 7:
+                if (perso.getGold()>=25) {
+                    perso.setGold(perso.getGold()-25);
+                        perso.setEsquive(perso.getEsquive()+15);
+                }
+            break;
+            case 8:
+                if (perso.getGold()>=25) {
+                    perso.setGold(perso.getGold()-25);
+                        perso.setTaux_Critique(perso.getTaux_Critique()+15);
+                }
+            break;
+            case 9:
+                shop_Menu(perso);
+            break;
+        }
+    }
+
+
+    public void fin_Bonus_Stat(Personnage perso){
+        if (perso.getTps_Bonus_Attaque()>0) {
+            perso.setTps_Bonus_Attaque(perso.getTps_Bonus_Attaque()-1);
+            if (perso.getTps_Bonus_Attaque()==0) {
+                perso.setAttaque(perso.getAttaque()-perso.getNb_Stat_Bonus_Attaque());
+                perso.setNb_Stat_Bonus_Attaque(0);
+            }
+        }
+        if (perso.getTps_Bonus_Defense()>0) {
+            perso.setTps_Bonus_Defense(perso.getTps_Bonus_Defense()-1);
+            if (perso.getTps_Bonus_Defense()==0) {
+                perso.setDefense(perso.getDefense()-perso.getNb_Stat_Bonus_Defense());
+                perso.setNb_Stat_Bonus_Defense(0);
+            }
+        }
+        if (perso.getTps_Bonus_Intelligence()>0) {
+            perso.setTps_Bonus_Intelligence(perso.getTps_Bonus_Intelligence()-1);
+            if (perso.getTps_Bonus_Intelligence()==0) {
+                perso.setIntelligence(perso.getIntelligence()-perso.getNb_Stat_Bonus_Intelligence());
+                perso.setNb_Stat_Bonus_Intelligence(0);
+            }
+        }
+    }
 }
