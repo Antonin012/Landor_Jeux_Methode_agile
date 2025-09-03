@@ -47,10 +47,7 @@ public enum Classes {
 
         int perso = 1;
         String text = "";
-        
-        for(int i = 0; i<4; i++){
-        Classes.values();
-        //for (Classes classe: Classes.values()) {
+        for (Classes classe: Classes.values()) {
             
         text += ascii_perso(perso) + classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";
         
