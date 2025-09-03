@@ -26,6 +26,16 @@ public class Personnage{
     private int nb_Stat_Bonus_Defense;
     private int nb_Stat_Bonus_Intelligence;
 
+    private boolean object_Attaque;
+    private boolean object_Protection;
+    private boolean object_Intelligence;
+    private boolean object_Esquive;
+    private boolean object_Taux_Critique;
+    private int stat_Object_Attaque;
+    private int stat_Object_Protection;
+    private int stat_Object_Intelligence;
+
+
     public Personnage(String nom,String classe){
         this.nom = nom;
         this.classe = classe;
@@ -43,6 +53,14 @@ public class Personnage{
         this.nb_Stat_Bonus_Defense = 0;
         this.nb_Stat_Bonus_Intelligence = 0;
         this.gold = 0;
+        this.object_Attaque = false;
+        this.object_Protection = false;
+        this.object_Intelligence = false;
+        this.object_Esquive = false;
+        this.object_Taux_Critique = false;
+        this.stat_Object_Attaque = 0;
+        this.stat_Object_Protection = 0;
+        this.stat_Object_Intelligence = 0;
     }
     
     public String getClasseName() {return classe;}
@@ -64,7 +82,14 @@ public class Personnage{
     public int getNb_Stat_Bonus_Attaque() {return nb_Stat_Bonus_Attaque;}
     public int getNb_Stat_Bonus_Defense() {return nb_Stat_Bonus_Defense;}
     public int getNb_Stat_Bonus_Intelligence() {return nb_Stat_Bonus_Intelligence;}
-
+    public boolean getobject_Attaque() {return object_Attaque;}
+    public boolean getobject_Protection() {return object_Protection;}
+    public boolean getobject_Intelligence() {return object_Intelligence;}
+    public boolean getobject_Esquive() {return object_Esquive;}
+    public boolean getobject_Taux_Critique() {return object_Taux_Critique;}
+    public int getStat_Object_Attaque() {return stat_Object_Attaque;}
+    public int getStat_Object_Intelligence() {return stat_Object_Intelligence;}
+    public int getStat_Object_Protection() {return stat_Object_Protection;}
 
     public void setAttaque(int attaque) {Attaque = attaque;}
     public void setDefense(int defense) {Defense = defense;}
@@ -83,6 +108,14 @@ public class Personnage{
     public void setNb_Stat_Bonus_Attaque(int nb_Stat_Bonus_Attaque) {this.nb_Stat_Bonus_Attaque = nb_Stat_Bonus_Attaque;}
     public void setNb_Stat_Bonus_Defense(int nb_Stat_Bonus_Defense) {this.nb_Stat_Bonus_Defense = nb_Stat_Bonus_Defense;}
     public void setNb_Stat_Bonus_Intelligence(int nb_Stat_Bonus_Intelligence) {this.nb_Stat_Bonus_Intelligence = nb_Stat_Bonus_Intelligence;}
+    public void setObject_Attaque(boolean object_Attaque) {this.object_Attaque = object_Attaque;}
+    public void setObject_Protection(boolean object_Protection) {this.object_Protection = object_Protection;}
+    public void setObject_Intelligence(boolean object_Intelligence) {this.object_Intelligence = object_Intelligence;}
+    public void setObject_Esquive(boolean object_Esquive) {this.object_Esquive = object_Esquive;}
+    public void setObject_Taux_Critique(boolean object_Taux_Critique) {this.object_Taux_Critique = object_Taux_Critique;}
+    public void setStat_Object_Attaque(int stat_Object_Attaque) {this.stat_Object_Attaque = stat_Object_Attaque;}
+    public void setStat_Object_Intelligence(int stat_Object_Intelligence) {this.stat_Object_Intelligence = stat_Object_Intelligence;}
+    public void setStat_Object_Protection(int stat_Object_Protection) {this.stat_Object_Protection = stat_Object_Protection;}
 
     public String affichage(){
         return getClasseName() +": HP : " + this.getHp() + ", ATTAQUE : " + this.getAttaque() + ", DEFENSE : " + this.getDefense() + ", ESQUIVE : " + this.getEsquive() + ", TAUX DE CRITIQUE : " + this.getTaux_Critique() + ", INTELLIGENCE : " + this.getIntelligence() + "\n";
