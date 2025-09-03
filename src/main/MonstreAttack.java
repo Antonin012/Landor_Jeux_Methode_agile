@@ -106,10 +106,11 @@ public class MonstreAttack {
                 default:
                     break;
             }
+            Toolbox.wait(1000);      
 
             if (boss1.getHp() > 0) MonstreAttack.AttackBoss(boss1, perso);
 
-            Toolbox.wait(3000);               
+            Toolbox.wait(2000);               
         }
         Main.fin_Bonus_Stat(perso);
     }
@@ -202,9 +203,11 @@ public class MonstreAttack {
                     break;
             }
 
+            Toolbox.wait(1000);      
+
             if (boss2.getHp() > 0) MonstreAttack.AttackBoss(boss2, perso);
 
-            Toolbox.wait(3000);               
+            Toolbox.wait(2000);               
         }
         Main.fin_Bonus_Stat(perso);
     }
@@ -296,10 +299,11 @@ public class MonstreAttack {
                 default:
                     break;
             }
+            Toolbox.wait(1000);      
 
             if (boss3.getHp() > 0) MonstreAttack.AttackBoss(boss3, perso);
 
-            Toolbox.wait(3000);               
+            Toolbox.wait(2000);               
         }
         Main.fin_Bonus_Stat(perso);
     }
@@ -391,10 +395,11 @@ public class MonstreAttack {
                 default:
                     break;
             }
+            Toolbox.wait(1000);      
 
             if (boss4.getHp() > 0) MonstreAttack.AttackBoss(boss4, perso);
 
-            Toolbox.wait(3000);               
+            Toolbox.wait(2000);               
         }
         Main.fin_Bonus_Stat(perso);
     }
@@ -486,11 +491,12 @@ public class MonstreAttack {
                 default:
                     break;
             }
-            
+
+            Toolbox.wait(1000);      
             
             if (boss5.getHp() > 0) MonstreAttack.AttackBoss(boss5, perso);
 
-            Toolbox.wait(3000);               
+            Toolbox.wait(2000);               
         }
         Main.fin_Bonus_Stat(perso);
     }
