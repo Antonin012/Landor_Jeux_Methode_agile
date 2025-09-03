@@ -4,14 +4,11 @@
 
 ## Démo + Planification du sprint suivant
 
-Ce que nous avons fait durant ce sprint :
-Nous avons fait le système de combat, ainsi que l'écran de fin.
+Pour ce sprint, nous avons fini le système de combat du jeu, donc le joueur est enfin capable de tuer le boss. S'il gagne le combat, il peut accéder à l'écran de fin, aussi fait pendant ce sprint.
 
-Prochain sprint :
-Nous ferons le système d'XP, d'esquive, de défense, de gold.
 ## Ce que nous allons faire durant le prochain sprint
 
-Les US actuellement non terminé + les nouvelles
+Nous souhaitons faire un système d'expérience, donc de passage de niveau post combat. Nous voulons aussi ajouter une probabilité d'esquiver l'attaque ennemie, la possibilité d'augmenter notre statistique défensive, afin d'ajouter de la stratégie (ne pas avoir uniquement la possiblité de faire des dégats, c'est vite ennuyant) et enfin, l'or, lié aux objets (potions, équipement) qui donnent des statistiques bonus / des soins.
 
 ## Rétrospective
 
@@ -19,28 +16,27 @@ Les US actuellement non terminé + les nouvelles
 
 #### Qu'est ce qu'il s'est parfaitement bien passé pendant le sprint (démo, rétro, organisation, répartition des US, répartition des taches, prédictibilité, technique, git, java, ide, etc.)
 
-l'organisation et la prédictibilité.
+Pas de problème avec l'IDE. Pas de problème avec java.
 
 #### Qu’est-ce qui m'a irrité ? dérangé ?
 
-La démo. Manque de cheat code pour aller plus vite.
-
+Nous n'avons pas implémenté différents cheat-codes, pour pouvoir montrer facilement les fonctionnalités. La démo était donc trop longue, voir interminable. Nos visuels sont trop approximatifs malgrés le temps passés dessus.
 
 ## PDCA
 
 ### Quel sujet souhaitons nous améliorer ? (1 seul)
 
-Le main.
-
+La démo. Sans cheat-codes, impossible de montrer rapidement ce qui à été fait durant le sprint une fois que le projet à prix de l'ampleur.
 
 ### Comment améliorer (3 options recommandés)
 
-Faire attention a git, prévoir la démo, de meilleurs visuels.
+Ajouter des cheat-codes, être plus attentifs sur les détails des visuels.
 
 ### Quelle action mettons nous en place sur le prochain sprint ?
 
-En plus de nommé une personne comme Scrum Master, ont un nomme un Main Master, un ASCII master...
+Il faut que certaines personnes ait un rôle attitré. (Quelqu'un qui gère l'ASCII, les contrôles de saisies etc...)
 
 Mémo
+
 ![](./Feuille4.webp)
 ![](./Post-it4.webp)
