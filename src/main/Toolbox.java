@@ -1,5 +1,6 @@
 package main;
 
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class Toolbox {
@@ -18,25 +19,32 @@ public class Toolbox {
 
     public static void pressX() {
         Scanner scanner = new Scanner(System.in);
-        String input = scanner.nextLine();
-
-        while (!input.equals("x")) {
+        try {
+            String input = scanner.nextLine();
+            while (!input.equals("x")) {
             Toolbox.clearScreen();
             MenuAffichage.AffichageMenu();
             input = scanner.nextLine();
         }
+        } catch (NoSuchElementException e) {
+            System.out.println("aucune ligne disponible");
+        }
+
+        
     }
 
     public static void pressEnter() {
         System.out.print("Appuyer sur entrée pour continuer : ");
-
         Scanner scanner = new Scanner(System.in);
-        String input = scanner.nextLine();
-        
-        while (!input.equals("")) {
+        try {
+            String input = scanner.nextLine();
+            while (!input.equals("")) {
             Toolbox.clearScreen();
             LoreAffichage.AffichageLore();;
             input = scanner.nextLine();
+        }
+        } catch (NoSuchElementException e) {
+            System.out.println("aucune ligne disponible");
         }
     }
 }
