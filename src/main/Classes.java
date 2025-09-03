@@ -5,6 +5,8 @@ package main;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.Collections;
+import java.util.List;
 
 public enum Classes {
     Archer(80,40,10,30,50,0),
@@ -48,9 +50,9 @@ public enum Classes {
         int perso = 1;
         String text = "";
         
-        for(int i = 0; i<4; i++){
-        Classes.values();
-        //for (Classes classe: Classes.values()) {
+        //
+        //for(int i = 0; i<4; i++){
+        for (Classes classe: Classes.values()) {
             
         text += ascii_perso(perso) + classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";
         
