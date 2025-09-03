@@ -1,8 +1,8 @@
 package main;
 
 public class MonstreAttack {
-    long damageBoss;
-    public void AttackBoss(Personnage monster, Personnage perso){
+    static long damageBoss;
+    public static void AttackBoss(Personnage monster, Personnage perso){
         int rdmKey = (int)(Math.random())*4;
         switch (rdmKey) {
             case 1,2:

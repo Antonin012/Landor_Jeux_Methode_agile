@@ -73,7 +73,7 @@ public class Main {
        System.out.println();
        Toolbox.clearScreen();
 
-        Personnage boss1 = new Personnage("roger", "Archer");
+        Personnage boss1 = new Personnage("roger", "Boss1");
 
         // afficher ascii boss1
         Boss1Affichage.AffichageBoss();
@@ -144,6 +144,8 @@ public class Main {
                 default:
                     break;
             }
+
+            MonstreAttack.AttackBoss(boss1, perso);
 
             Toolbox.wait(3000);               
         }
