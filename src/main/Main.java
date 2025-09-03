@@ -469,7 +469,7 @@ public class Main {
     }
 
 
-    public void fin_Bonus_Stat(Personnage perso){
+    public static void fin_Bonus_Stat(Personnage perso){
         if (perso.getTps_Bonus_Attaque()>0) {
             perso.setTps_Bonus_Attaque(perso.getTps_Bonus_Attaque()-1);
             if (perso.getTps_Bonus_Attaque()==0) {

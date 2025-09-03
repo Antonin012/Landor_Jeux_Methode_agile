@@ -96,6 +96,7 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
+        Main.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss2(Personnage boss2, Personnage perso) {
@@ -176,6 +177,7 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
+        Main.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss3(Personnage boss3, Personnage perso) {
@@ -256,6 +258,7 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
+        Main.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss4(Personnage boss4, Personnage perso) {
@@ -336,6 +339,7 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
+        Main.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss5(Personnage boss5, Personnage perso) {
@@ -416,5 +420,6 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
+        Main.fin_Bonus_Stat(perso);
     }
 }
