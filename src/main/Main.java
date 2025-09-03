@@ -98,6 +98,9 @@ public class Main {
             System.out.println("HP : " + boss1.getHp());
             System.out.println();
             Boss1Affichage.AffichageBoss();
+
+            System.out.println();
+            System.out.println("Vos HP : " + perso.getHp());
             
             switch (perso.getClasseName()) {
                 case "Archer":
@@ -115,9 +118,6 @@ public class Main {
                 default:
                 break;
             }
-
-            System.out.println();
-            System.out.println("Vos HP : " + perso.getHp());
 
             // ask joueur compétence
             Scanner scannerCompetence = new Scanner(System.in);
