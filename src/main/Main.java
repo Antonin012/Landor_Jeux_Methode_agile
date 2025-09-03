@@ -3,6 +3,7 @@ package main;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
@@ -26,6 +27,18 @@ public class Main {
         public static Equipement Equipement_d_étirement = new Equipement("Equipement_d_étirement", 15);
         public static Equipement Equipement_de_précision = new Equipement("Equipement_de_précision", 15);
 
+        public static HashMap<String,Equipement> magasinItems = new HashMap<>();
+
+        static {
+            magasinItems.put("epee_en_bois", epee_en_bois);
+            magasinItems.put("epee_en_fer", epee_en_fer);
+            magasinItems.put("Armure_en_cuir", Armure_en_cuir);
+            magasinItems.put("armure_en_plaque", Armure_en_plaque);
+            magasinItems.put("Livre_Ancien", Livre_Ancien);
+            magasinItems.put("Grimoire_Antique", Grimoire_Antique);
+            magasinItems.put("Equipement_d_étirement", Equipement_d_étirement);
+            magasinItems.put("Equipement_de_precision", Equipement_de_précision);
+        }
 
     public static void main(String[] args) {
 
@@ -477,7 +490,7 @@ public class Main {
                 if (perso.getGold()>=15) {
                     perso.setGold(perso.getGold()-15);
                     if (perso.getobject_Attaque()) {
-                        if (perso.getStat_Object_Attaque()==Main.epee_en_bois.getValue()) {
+                        if (perso.getStat_Object_Attaque()==Main.magasinItems.get("epee_en_bois").getValue()) {
                             System.out.println("Tu as déjà un objet d'attaque qui augmente l'attaque de 15");
                         } else {
                             int new_attaque=perso.getAttaque()+Main.epee_en_bois.getValue();
