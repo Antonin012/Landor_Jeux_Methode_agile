@@ -49,27 +49,38 @@ public enum Classes {
 
         int perso = 1;
         String text = "";
-        
+        int nb = 1;
         //
         //for(int i = 0; i<4; i++){
         for (Classes classe: Classes.values()) {
+            if(nb>4){
+                return text;
+            } else {
+                String stats = classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";
+                text += ascii_perso(perso,stats);/**classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";**/
+            }
             
-        text += ascii_perso(perso) + classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";
-        
             perso++;
+        
+            nb ++;
         }
         return text;
     }
         
-    public static String ascii_perso(int nb){
+    public static String ascii_perso(int nb,String stats){
         String text = "";
 
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/"+nb+".txt"))) {
             String line;
+            int milieu = 1 ;
             while ((line = br.readLine()) != null) {
-                //int milieu = 1 ;
-                //if (milieu == 6){}
-                text += line + "\n";   // affiche la ligne
+                milieu++;
+                if (milieu == 10){
+                    text += line;
+                    text +=  "            " + stats;
+                } else {
+                    text += line + "\n";   // affiche la ligne
+                }
                 try {
                     Thread.sleep(5);      // délai 100 ms avant la ligne suivante
                 } catch (InterruptedException e) {
