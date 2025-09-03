@@ -6,7 +6,7 @@ import javax.swing.plaf.metal.MetalBorders.ToolBarBorder;
 import javax.tools.Tool;
 public class Main {
     static int ARGENT_BASE = 50;
-    static int XP_GAGNER = 1;
+    static int XP_GAGNER = 51;
 
     public static void main(String[] args) {
         Toolbox.clearScreen();
@@ -98,7 +98,6 @@ public class Main {
             System.out.println("HP : " + boss1.getHp());
             System.out.println();
             Boss1Affichage.AffichageBoss();
-
             
             switch (perso.getClasseName()) {
                 case "Archer":
@@ -116,6 +115,10 @@ public class Main {
                 default:
                 break;
             }
+
+            System.out.println();
+            System.out.println("Vos HP : " + perso.getHp());
+
             // ask joueur compétence
             Scanner scannerCompetence = new Scanner(System.in);
             int numberCompetence = 0;
