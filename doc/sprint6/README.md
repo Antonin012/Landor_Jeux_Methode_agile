@@ -36,7 +36,7 @@ Faire attention a git
 
 ### Quelle action mettons nous en place sur le prochain sprint ?
 
-
+une meilleur communication en rapport avec git pour éviter de faire un push sur la même classe.
 
 Mémo
 ![](./Feuille6.webp)
