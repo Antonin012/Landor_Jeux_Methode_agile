@@ -75,11 +75,12 @@ public enum Classes {
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/"+nb+".txt"))) {
             String line;
             int premiere = 0;
+            int centre = 0;
             while ((line = br.readLine()) != null) {
                 if ((milieu<5 && milieu>0) && premiere == 0){
                     text += "perso " + milieu;
                 } 
-                if (milieu == 10){
+                if (centre == 7){
                     text += line;
                     text +=  "            " + stats;
                 } else {
@@ -90,6 +91,7 @@ public enum Classes {
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
+                centre++;
                 milieu ++;
                 premiere++;
             }

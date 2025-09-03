@@ -34,7 +34,7 @@ public class Toolbox {
     }
 
     public static void pressEnter() {
-        System.out.print("Appuyer sur entrée pour continuer : ");
+        System.out.print("Appuyer sur entrée pour continuer : \n\n");
         Scanner scanner = new Scanner(System.in);
         try {
             String input = scanner.nextLine();
