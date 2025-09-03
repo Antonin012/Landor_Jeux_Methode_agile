@@ -323,6 +323,7 @@ public class Main {
                 } else {
                     perso.setHp(perso.getHp()+25);
                 }
+                perso.affichage();
             }
             break;
             case 2 :  
@@ -333,6 +334,7 @@ public class Main {
                 } else {
                     perso.setHp(perso.getHp()+50);
                 }
+                perso.affichage();
             }
             break;
             case 3 :  
@@ -341,6 +343,7 @@ public class Main {
                     perso.setNb_Stat_Bonus_Attaque(40);
                     perso.setAttaque(perso.getAttaque()+40);
                     perso.setTps_Bonus_Attaque(3);
+                    perso.affichage();
                 }
             break;
             case 4 :  
@@ -349,6 +352,7 @@ public class Main {
                     perso.setNb_Stat_Bonus_Defense(40);
                     perso.setDefense(perso.getDefense()+40);
                     perso.setTps_Bonus_Defense(3);
+                    perso.affichage();
                 }
             break;
             case 5 :  
@@ -357,6 +361,7 @@ public class Main {
                     perso.setNb_Stat_Bonus_Intelligence(40);
                     perso.setIntelligence(perso.getIntelligence()+40);
                     perso.setTps_Bonus_Intelligence(3);
+                    perso.affichage();
                 }
             break;
             case 6 :
@@ -395,49 +400,56 @@ public class Main {
             case 1:
                 if (perso.getGold()>=15) {
                     perso.setGold(perso.getGold()-15);
-                        perso.setAttaque(perso.getAttaque()+15);
+                    perso.setAttaque(perso.getAttaque()+15);
+                    perso.affichage();
                 }
             break;
             case 2:
                 if (perso.getGold()>=30) {
                     perso.setGold(perso.getGold()-30);
-                        perso.setAttaque(perso.getAttaque()+25);
+                    perso.setAttaque(perso.getAttaque()+25);
+                    perso.affichage();
                 }
             break;
             case 3:
                 if (perso.getGold()>=20) {
                     perso.setGold(perso.getGold()-20);
-                        perso.setDefense(perso.getDefense()+15);
+                    perso.setDefense(perso.getDefense()+15);
+                    perso.affichage();
                 }
             break;
             case 4:
                 if (perso.getGold()>=30) {
                     perso.setGold(perso.getGold()-30);
-                        perso.setDefense(perso.getDefense()+25);
+                    perso.setDefense(perso.getDefense()+25);
                 }
             break;
             case 5:
                 if (perso.getGold()>=20) {
                     perso.setGold(perso.getGold()-20);
-                        perso.setIntelligence(perso.getIntelligence()+15);
+                    perso.setIntelligence(perso.getIntelligence()+15);
+                    perso.affichage();
                 }
             break;
             case 6:
                 if (perso.getGold()>=30) {
                     perso.setGold(perso.getGold()-30);
-                        perso.setIntelligence(perso.getIntelligence()+25);
+                    perso.setIntelligence(perso.getIntelligence()+25);
+                    perso.affichage();
                 }
             break;
             case 7:
                 if (perso.getGold()>=25) {
                     perso.setGold(perso.getGold()-25);
-                        perso.setEsquive(perso.getEsquive()+15);
+                    perso.setEsquive(perso.getEsquive()+15);
+                    perso.affichage();
                 }
             break;
             case 8:
                 if (perso.getGold()>=25) {
                     perso.setGold(perso.getGold()-25);
-                        perso.setTaux_Critique(perso.getTaux_Critique()+15);
+                    perso.setTaux_Critique(perso.getTaux_Critique()+15);
+                    perso.affichage();
                 }
             break;
             case 9:
@@ -454,6 +466,7 @@ public class Main {
                 perso.setAttaque(perso.getAttaque()-perso.getNb_Stat_Bonus_Attaque());
                 perso.setNb_Stat_Bonus_Attaque(0);
             }
+            perso.affichage();
         }
         if (perso.getTps_Bonus_Defense()>0) {
             perso.setTps_Bonus_Defense(perso.getTps_Bonus_Defense()-1);
@@ -461,6 +474,7 @@ public class Main {
                 perso.setDefense(perso.getDefense()-perso.getNb_Stat_Bonus_Defense());
                 perso.setNb_Stat_Bonus_Defense(0);
             }
+            perso.affichage();
         }
         if (perso.getTps_Bonus_Intelligence()>0) {
             perso.setTps_Bonus_Intelligence(perso.getTps_Bonus_Intelligence()-1);
@@ -468,6 +482,7 @@ public class Main {
                 perso.setIntelligence(perso.getIntelligence()-perso.getNb_Stat_Bonus_Intelligence());
                 perso.setNb_Stat_Bonus_Intelligence(0);
             }
+            perso.affichage();
         }
     }
 
