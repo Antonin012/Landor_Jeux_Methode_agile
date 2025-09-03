@@ -276,7 +276,7 @@ public class Main {
                     break;
                 }
             }
-        }
+        
             
             switch (stat) {
                 case 1 ->  perso.setHpMax(perso.getHpMax()+5);
@@ -287,7 +287,8 @@ public class Main {
                 case 6 ->  perso.setIntelligence(perso.getIntelligence()+5);
             }
             System.out.println(perso.affichageNb());
-        }   
+        }
+    }   
         //scanner_Stat.close();
 
 
