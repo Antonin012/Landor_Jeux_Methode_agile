@@ -1,5 +1,6 @@
 package main;
 
+import java.util.HashMap;
 
 public class Personnage{
     private String nom;
@@ -34,6 +35,8 @@ public class Personnage{
     private int stat_Object_Attaque;
     private int stat_Object_Protection;
     private int stat_Object_Intelligence;
+
+    public HashMap<Equipment,Boolean> inventory = new HashMap<>();
 
 
     public Personnage(String nom,String classe){

@@ -487,6 +487,7 @@ public class Main {
                             int new_attaque=perso.getAttaque()+(25-15);
                             System.out.println("Tu viens de gagner en attaque en passant de "+ perso.getAttaque() + " à " + new_attaque);
                             perso.setAttaque(new_attaque);
+
                         }
                     } else {
                         perso.setAttaque(perso.getAttaque()+25);
