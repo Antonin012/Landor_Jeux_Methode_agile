@@ -2,18 +2,25 @@ package main;
 
 public class Compétences {
     private static int cpt = 0;
-    public static long attack(int key, int attackStat, int defenseStat, int esquive) {
+    public static long attack(int key, int attackStat, int defenseStat, int esquive, int tauxCrit) {
         long result = 0;
-        int rdm = (int)(Math.random()*101);
+        int rdmEsquive = (int)(Math.random()*101);
+        int rdmTauxCrit = (int)(Math.random()*101);
         switch (key) {
             case 1:
-            if(rdm > esquive){
+            if(rdmEsquive > esquive){
                 result = Math.round(((0.8 * attackStat) * ((100 - defenseStat) * 0.01)));
+            }
+            if(rdmTauxCrit<=tauxCrit){
+                result = Math.round(result*1.5);
             }
                 break;
             case 2:
-            if(rdm > esquive+20){
+            if(rdmEsquive > esquive+20){
                 result = Math.round(attackStat * ((100 - defenseStat) * 0.01));
+            }
+            if(rdmTauxCrit<=tauxCrit){
+                result = Math.round(result*1.5);
             }
                 break;
         }
