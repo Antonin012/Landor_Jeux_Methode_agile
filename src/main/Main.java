@@ -27,7 +27,7 @@ public class Main {
         Signal.handle(new Signal("INT"), new SignalHandler() {
             @Override
             public void handle(Signal sig) {
-                System.out.println("🚫 Ctrl+C ignoré !");
+                //System.out.println("🚫 Ctrl+C ignoré !");
                 // ici tu peux choisir d'arrêter proprement ou ignorer
             }
         });

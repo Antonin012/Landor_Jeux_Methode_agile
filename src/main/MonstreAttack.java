@@ -71,7 +71,7 @@ public class MonstreAttack {
             while (true) {
             if (scannerCompetence.hasNextInt()) {
                 numberCompetence= scannerCompetence.nextInt();
-                if(numberCompetence<5 && numberCompetence>0){
+                if(numberCompetence<7 && numberCompetence>0){
                     break;
                 } else {
                     System.out.println("Veuillez entrer le numéro de la compétence qui est entre 1 et 4 : ");
@@ -167,7 +167,7 @@ public class MonstreAttack {
             while (true) {
             if (scannerCompetence.hasNextInt()) {
                 numberCompetence= scannerCompetence.nextInt();
-                if(numberCompetence<5 && numberCompetence>0){
+                if(numberCompetence<7 && numberCompetence>0){
                     break;
                 } else {
                     System.out.println("Veuillez entrer le numéro de la compétence qui est entre 1 et 4 : ");
@@ -264,7 +264,7 @@ public class MonstreAttack {
             while (true) {
             if (scannerCompetence.hasNextInt()) {
                 numberCompetence= scannerCompetence.nextInt();
-                if(numberCompetence<5 && numberCompetence>0){
+                if(numberCompetence<7 && numberCompetence>0){
                     break;
                 } else {
                     System.out.println("Veuillez entrer le numéro de la compétence qui est entre 1 et 4 : ");
@@ -360,7 +360,7 @@ public class MonstreAttack {
             while (true) {
             if (scannerCompetence.hasNextInt()) {
                 numberCompetence= scannerCompetence.nextInt();
-                if(numberCompetence<5 && numberCompetence>0){
+                if(numberCompetence<7 && numberCompetence>0){
                     break;
                 } else {
                     System.out.println("Veuillez entrer le numéro de la compétence qui est entre 1 et 4 : ");
@@ -456,7 +456,7 @@ public class MonstreAttack {
             while (true) {
             if (scannerCompetence.hasNextInt()) {
                 numberCompetence= scannerCompetence.nextInt();
-                if(numberCompetence<5 && numberCompetence>0){
+                if(numberCompetence<7 && numberCompetence>0){
                     break;
                 } else {
                     System.out.println("Veuillez entrer le numéro de la compétence qui est entre 1 et 4 : ");
