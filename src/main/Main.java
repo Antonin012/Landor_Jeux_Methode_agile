@@ -17,7 +17,14 @@ public class Main {
     
     // Création des équipements
 
-        public static Equipement epee_en_bois = new Equipement("epee_en_bois", 25);
+        public static Equipement epee_en_bois = new Equipement("epee_en_bois", 15);
+        public static Equipement epee_en_fer = new Equipement("epee_en_fer", 25);
+        public static Equipement Armure_en_cuir = new Equipement("Armure_en_cuir", 15);
+        public static Equipement Armure_en_plaque = new Equipement("Armure_en_plaque", 25);
+        public static Equipement Livre_Ancien = new Equipement("Livre_Ancien", 15);
+        public static Equipement Grimoire_Antique = new Equipement("Grimoire_Antique", 25);
+        public static Equipement Equipement_d_étirement = new Equipement("Equipement_d_étirement", 15);
+        public static Equipement Equipement_de_précision = new Equipement("Equipement_de_précision", 15);
 
 
     public static void main(String[] args) {
@@ -27,7 +34,7 @@ public class Main {
         Signal.handle(new Signal("INT"), new SignalHandler() {
             @Override
             public void handle(Signal sig) {
-                //System.out.println("🚫 Ctrl+C ignoré !");
+                System.out.println("🚫 Ctrl+C ignoré !");
                 // ici tu peux choisir d'arrêter proprement ou ignorer
             }
         });
@@ -473,12 +480,12 @@ public class Main {
                         if (perso.getStat_Object_Attaque()==Main.epee_en_bois.getValue()) {
                             System.out.println("Tu as déjà un objet d'attaque qui augmente l'attaque de 15");
                         } else {
-                            int new_attaque=perso.getAttaque()+15;
+                            int new_attaque=perso.getAttaque()+Main.epee_en_bois.getValue();
                             System.out.println("Tu viens de gagner en attaque en passant de "+ perso.getAttaque() + " à " + new_attaque);
                             perso.setAttaque(new_attaque);
                         }
                     } else {
-                        perso.setAttaque(perso.getAttaque()+15);
+                        perso.setAttaque(perso.getAttaque()+Main.epee_en_bois.getValue());
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -488,16 +495,16 @@ public class Main {
                 if (perso.getGold()>=30) {
                     perso.setGold(perso.getGold()-30);
                     if (perso.getobject_Attaque()) {
-                        if (perso.getStat_Object_Attaque()==25) {
+                        if (perso.getStat_Object_Attaque()==Main.epee_en_fer.getValue()) {
                             System.out.println("Tu as déjà un objet d'attaque qui augmente l'attaque de 25");
                         } else {
-                            int new_attaque=perso.getAttaque()+(25-15);
+                            int new_attaque=perso.getAttaque()+(Main.epee_en_fer.getValue()-Main.epee_en_fer.getValue());
                             System.out.println("Tu viens de gagner en attaque en passant de "+ perso.getAttaque() + " à " + new_attaque);
                             perso.setAttaque(new_attaque);
 
                         }
                     } else {
-                        perso.setAttaque(perso.getAttaque()+25);
+                        perso.setAttaque(perso.getAttaque()+Main.epee_en_fer.getValue());
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -507,15 +514,15 @@ public class Main {
                 if (perso.getGold()>=20) {
                     perso.setGold(perso.getGold()-20);
                     if (perso.getobject_Protection()) {
-                        if (perso.getStat_Object_Protection()==15) {
+                        if (perso.getStat_Object_Protection()==Main.Armure_en_cuir.getValue()) {
                             System.out.println("Tu as déjà un objet de defense qui augmente la defense de 15");
                         } else {
-                            int new_attaque=perso.getDefense()+15;
+                            int new_attaque=perso.getDefense()+Main.Armure_en_cuir.getValue();
                             System.out.println("Tu viens de gagner en defense en passant de "+ perso.getDefense() + " à " + new_attaque);
                             perso.setDefense(new_attaque);
                         }
                     } else {
-                        perso.setDefense(perso.getDefense()+15);
+                        perso.setDefense(perso.getDefense()+Main.Armure_en_cuir.getValue());
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -525,15 +532,15 @@ public class Main {
                 if (perso.getGold()>=30) {
                     perso.setGold(perso.getGold()-30);
                     if (perso.getobject_Protection()) {
-                        if (perso.getStat_Object_Protection()==25) {
+                        if (perso.getStat_Object_Protection()==Main.Armure_en_plaque.getValue()) {
                             System.out.println("Tu as déjà un objet de defense qui augmente la defense de 25");
                         } else {
-                            int new_attaque=perso.getDefense()+(25-15);
+                            int new_attaque=perso.getDefense()+(Main.Armure_en_plaque.getValue()-Main.Armure_en_cuir.getValue());
                             System.out.println("Tu viens de gagner en defense en passant de "+ perso.getDefense() + " à " + new_attaque);
                             perso.setDefense(new_attaque);
                         }
                     } else {
-                        perso.setDefense(perso.getDefense()+15);
+                        perso.setDefense(perso.getDefense()+Main.Armure_en_plaque.getValue());
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -543,15 +550,15 @@ public class Main {
                 if (perso.getGold()>=20) {
                     perso.setGold(perso.getGold()-20);
                     if (perso.getobject_Intelligence()) {
-                        if (perso.getStat_Object_Intelligence()==15) {
+                        if (perso.getStat_Object_Intelligence()==Main.Livre_Ancien.getValue()) {
                             System.out.println("Tu as déjà un objet d'intelligence qui augmente l'intelligence de 15");
                         } else {
-                            int new_attaque=perso.getIntelligence()+15;
+                            int new_attaque=perso.getIntelligence()+Main.Livre_Ancien.getValue();
                             System.out.println("Tu viens de gagner en intelligence en passant de "+ perso.getIntelligence() + " à " + new_attaque);
                             perso.setIntelligence(new_attaque);
                         }
                     } else {
-                        perso.setIntelligence(perso.getIntelligence()+15);
+                        perso.setIntelligence(perso.getIntelligence()+Main.Livre_Ancien.getValue());
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -561,15 +568,15 @@ public class Main {
                 if (perso.getGold()>=30) {
                     perso.setGold(perso.getGold()-30);
                     if (perso.getobject_Intelligence()) {
-                        if (perso.getStat_Object_Intelligence()==25) {
+                        if (perso.getStat_Object_Intelligence()==Main.Grimoire_Antique.getValue()) {
                             System.out.println("Tu as déjà un objet d'intelligence qui augmente l'intelligence de 25");
                         } else {
-                            int new_attaque=perso.getIntelligence()+(25-15);
+                            int new_attaque=perso.getIntelligence()+(Main.Grimoire_Antique.getValue()-Main.Livre_Ancien.getValue());
                             System.out.println("Tu viens de gagner en intelligence en passant de "+ perso.getIntelligence() + " à " + new_attaque);
                             perso.setIntelligence(new_attaque);
                         }
                     } else {
-                        perso.setIntelligence(perso.getIntelligence()+25);
+                        perso.setIntelligence(perso.getIntelligence()+Main.Grimoire_Antique.getValue());
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -581,8 +588,8 @@ public class Main {
                     if (perso.getobject_Esquive()) {
                         System.out.println("Tu as deja un object qui augmente l'esquive de 15");
                     } else {
-                        System.out.println("Tu viens de gagner en esquive en passant de "+ perso.getEsquive() + " à " + 15);
-                        perso.setEsquive(perso.getEsquive()+15);
+                        System.out.println("Tu viens de gagner en esquive en passant de "+ perso.getEsquive() + " à " + Main.Equipement_d_étirement.getValue());
+                        perso.setEsquive(perso.getEsquive()+Main.Equipement_d_étirement.getValue());
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -594,8 +601,8 @@ public class Main {
                     if (perso.getobject_Taux_Critique()) {
                         System.out.println("Tu as deja un object qui augmente le Taux de critique de 15");
                     } else {
-                        System.out.println("Tu viens de gagner en Taux de critique en passant de "+ perso.getTaux_Critique() + " à " + 15);
-                        perso.setTaux_Critique(perso.getTaux_Critique()+15);
+                        System.out.println("Tu viens de gagner en Taux de critique en passant de "+ perso.getTaux_Critique() + " à " + Main.Equipement_de_précision.getValue());
+                        perso.setTaux_Critique(perso.getTaux_Critique()+Main.Equipement_de_précision.getValue());
                     }
                     perso.affichage();
                     shop_Equipement(perso);
