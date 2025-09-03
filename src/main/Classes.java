@@ -76,6 +76,7 @@ public enum Classes {
             String line;
             int premiere = 0;
             while ((line = br.readLine()) != null) {
+                milieu ++;
                 if ((milieu<5 && milieu>0) && premiere == 0){
                     text += "perso " + milieu;
                 } 
