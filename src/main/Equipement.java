@@ -8,7 +8,7 @@ public class Equipement {
         this.name = name;
         this.value = value;
     }
-    public int getValue() {
-        return 1;
+    public int getValue(){
+        return this.value;
     }
 }

@@ -14,8 +14,15 @@ import sun.misc.SignalHandler;
 public class Main {
     static int ARGENT_BASE = 50;
     static int XP_GAGNER = 51;
+    
+    // Création des équipements
+
+        public static Equipement epee_en_bois = new Equipement("epee_en_bois", 25);
+
 
     public static void main(String[] args) {
+
+    
 
         Signal.handle(new Signal("INT"), new SignalHandler() {
             @Override
@@ -463,7 +470,7 @@ public class Main {
                 if (perso.getGold()>=15) {
                     perso.setGold(perso.getGold()-15);
                     if (perso.getobject_Attaque()) {
-                        if (perso.getStat_Object_Attaque()==15) {
+                        if (perso.getStat_Object_Attaque()==Main.epee_en_bois.getValue()) {
                             System.out.println("Tu as déjà un objet d'attaque qui augmente l'attaque de 15");
                         } else {
                             int new_attaque=perso.getAttaque()+15;

@@ -36,9 +36,6 @@ public class Personnage{
     private int stat_Object_Protection;
     private int stat_Object_Intelligence;
 
-    public HashMap<Equipment,Boolean> inventory = new HashMap<>();
-
-
     public Personnage(String nom,String classe){
         this.nom = nom;
         this.classe = classe;
