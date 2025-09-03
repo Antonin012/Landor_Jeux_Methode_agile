@@ -42,6 +42,10 @@ public enum Classes {
     public int getTAUX_CRITIQUE() {return TAUX_CRITIQUE;}
     public int getINTELLIGENCE() {return INTELLIGENCE;}
 
+    static int milieu = 1 ;
+
+
+
     public static String affichage() {
 
         
@@ -57,8 +61,9 @@ public enum Classes {
                 return text;
             } else {
                 String stats = classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";
-                text += ascii_perso(perso,stats);/**classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";**/
+                text += ascii_perso(perso,stats,milieu);/**classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";**/
             }
+            milieu++;
             
             perso++;
         
@@ -67,14 +72,16 @@ public enum Classes {
         return text;
     }
         
-    public static String ascii_perso(int nb,String stats){
+    public static String ascii_perso(int nb,String stats,int milieu){
         String text = "";
-
+        
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/"+nb+".txt"))) {
             String line;
-            int milieu = 1 ;
+            int premiere = 0;
             while ((line = br.readLine()) != null) {
-                milieu++;
+                if ((milieu<5 && milieu>0)&& premiere == 0){
+                    text += "perso " + milieu; 
+                }
                 if (milieu == 10){
                     text += line;
                     text +=  "            " + stats;
@@ -86,6 +93,7 @@ public enum Classes {
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
+                premiere++;
             }
         } catch (IOException e) {
             e.printStackTrace();
