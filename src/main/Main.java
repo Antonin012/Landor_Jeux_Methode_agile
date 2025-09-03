@@ -98,9 +98,6 @@ public class Main {
             System.out.println("HP : " + boss1.getHp());
             System.out.println();
             Boss1Affichage.AffichageBoss();
-
-            System.out.println();
-            System.out.println("Vos HP : " + perso.getHp());
             
             switch (perso.getClasseName()) {
                 case "Archer":
@@ -118,6 +115,9 @@ public class Main {
                 default:
                 break;
             }
+
+            System.out.println();
+            System.out.println("Vos HP : " + perso.getHp());
 
             // ask joueur compétence
             Scanner scannerCompetence = new Scanner(System.in);
@@ -329,6 +329,7 @@ public class Main {
                     perso.setHp(perso.getHp()+25);
                 }
                 perso.affichage();
+                shop_Potion(perso);
             }
             break;
             case 2 :  
@@ -340,6 +341,7 @@ public class Main {
                     perso.setHp(perso.getHp()+50);
                 }
                 perso.affichage();
+                shop_Potion(perso);
             }
             break;
             case 3 :  
@@ -349,6 +351,7 @@ public class Main {
                     perso.setAttaque(perso.getAttaque()+40);
                     perso.setTps_Bonus_Attaque(3);
                     perso.affichage();
+                    shop_Potion(perso);
                 }
             break;
             case 4 :  
@@ -358,6 +361,7 @@ public class Main {
                     perso.setDefense(perso.getDefense()+40);
                     perso.setTps_Bonus_Defense(3);
                     perso.affichage();
+                    shop_Potion(perso);
                 }
             break;
             case 5 :  
@@ -367,6 +371,7 @@ public class Main {
                     perso.setIntelligence(perso.getIntelligence()+40);
                     perso.setTps_Bonus_Intelligence(3);
                     perso.affichage();
+                    shop_Potion(perso);
                 }
             break;
             case 6 :
@@ -407,6 +412,7 @@ public class Main {
                     perso.setGold(perso.getGold()-15);
                     perso.setAttaque(perso.getAttaque()+15);
                     perso.affichage();
+                    shop_Equipement(perso);
                 }
             break;
             case 2:
@@ -414,6 +420,7 @@ public class Main {
                     perso.setGold(perso.getGold()-30);
                     perso.setAttaque(perso.getAttaque()+25);
                     perso.affichage();
+                    shop_Equipement(perso);
                 }
             break;
             case 3:
@@ -421,12 +428,15 @@ public class Main {
                     perso.setGold(perso.getGold()-20);
                     perso.setDefense(perso.getDefense()+15);
                     perso.affichage();
+                    shop_Equipement(perso);
                 }
             break;
             case 4:
                 if (perso.getGold()>=30) {
                     perso.setGold(perso.getGold()-30);
                     perso.setDefense(perso.getDefense()+25);
+                    perso.affichage();
+                    shop_Equipement(perso);
                 }
             break;
             case 5:
@@ -434,6 +444,7 @@ public class Main {
                     perso.setGold(perso.getGold()-20);
                     perso.setIntelligence(perso.getIntelligence()+15);
                     perso.affichage();
+                    shop_Equipement(perso);
                 }
             break;
             case 6:
@@ -441,6 +452,7 @@ public class Main {
                     perso.setGold(perso.getGold()-30);
                     perso.setIntelligence(perso.getIntelligence()+25);
                     perso.affichage();
+                    shop_Equipement(perso);
                 }
             break;
             case 7:
@@ -448,6 +460,7 @@ public class Main {
                     perso.setGold(perso.getGold()-25);
                     perso.setEsquive(perso.getEsquive()+15);
                     perso.affichage();
+                    shop_Equipement(perso);
                 }
             break;
             case 8:
@@ -455,6 +468,7 @@ public class Main {
                     perso.setGold(perso.getGold()-25);
                     perso.setTaux_Critique(perso.getTaux_Critique()+15);
                     perso.affichage();
+                    shop_Equipement(perso);
                 }
             break;
             case 9:
