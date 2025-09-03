@@ -28,10 +28,10 @@ public class Toolbox {
     }
 
     public static void pressEnter() {
+        System.out.print("Appuyer sur entrée pour continuer : ");
+
         Scanner scanner = new Scanner(System.in);
         String input = scanner.nextLine();
-
-        System.out.print("Appuyer sur entrée pour continuer : ");
 
         while (!input.equals("")) {
             Toolbox.clearScreen();
