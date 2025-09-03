@@ -102,7 +102,7 @@ public class MonstreAttack {
                     boss1.setHp(0);
                     break;
                 case 6:
-                    Main3.game_over();
+                    Main.game_over();
                 default:
                     break;
             }
@@ -111,7 +111,7 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
-        Main3.fin_Bonus_Stat(perso);
+        Main.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss2(Personnage boss2, Personnage perso) {
@@ -197,7 +197,7 @@ public class MonstreAttack {
                     boss2.setHp(0);
                     break;
                 case 6:
-                    Main3.game_over();
+                    Main.game_over();
                 default:
                     break;
             }
@@ -206,7 +206,7 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
-        Main3.fin_Bonus_Stat(perso);
+        Main.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss3(Personnage boss3, Personnage perso) {
@@ -292,7 +292,7 @@ public class MonstreAttack {
                     boss3.setHp(0);
                     break;
                 case 6:
-                    Main3.game_over();
+                    Main.game_over();
                 default:
                     break;
             }
@@ -301,7 +301,7 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
-        Main3.fin_Bonus_Stat(perso);
+        Main.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss4(Personnage boss4, Personnage perso) {
@@ -387,7 +387,7 @@ public class MonstreAttack {
                     boss4.setHp(0);
                     break;
                 case 6:
-                    Main3.game_over();
+                    Main.game_over();
                 default:
                     break;
             }
@@ -396,7 +396,7 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
-        Main3.fin_Bonus_Stat(perso);
+        Main.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss5(Personnage boss5, Personnage perso) {
@@ -482,7 +482,7 @@ public class MonstreAttack {
                     boss5.setHp(0);
                     break;
                 case 6:
-                    Main3.game_over();
+                    Main.game_over();
                 default:
                     break;
             }
@@ -492,6 +492,6 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
-        Main3.fin_Bonus_Stat(perso);
+        Main.fin_Bonus_Stat(perso);
     }
 }
