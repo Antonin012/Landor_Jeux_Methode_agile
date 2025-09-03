@@ -2,18 +2,18 @@ package main;
 
 import java.util.Scanner;
 
-public class MonstreAttack {
+public class MonstreAttack extends Compétences {
     static long damageBoss;
     public static void AttackBoss(Personnage monster, Personnage perso){
         int rdmKey = (int)(Math.random())*3 + 1;
             if(rdmKey== 1 || rdmKey == 2){
-                damageBoss = Compétences.attack(rdmKey, monster.getAttaque(), perso.getDefense(), perso.getEsquive(), monster.getTaux_Critique(), perso.getIntelligence());
+                damageBoss = attack(rdmKey, monster.getAttaque(), perso.getDefense(), perso.getEsquive(), monster.getTaux_Critique(), perso.getIntelligence());
                 System.out.println("Le Monstre vous a infligé " + damageBoss + " dégats");
                 Toolbox.wait(2000);
                 perso.setHp(Math.toIntExact(perso.getHp()-damageBoss));
             }
             if(rdmKey == 3){
-                Compétences.defenseUp(monster);
+                defenseUp(monster);
                 System.out.println("Le Monstre a augmenté sa défense de 5");
             }
         
@@ -88,12 +88,12 @@ public class MonstreAttack {
             // faire les dégats
             switch (numberCompetence) {
                 case 1, 2:
-                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss1.getDefense(), boss1.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
+                    damage = attack(numberCompetence, perso.getAttaque(), boss1.getDefense(), boss1.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
                     boss1.setHp(Math.toIntExact(boss1.getHp() - damage));
                     System.out.println("Vous avez fait " + damage + " points de dégat.");
                     break;
                 case 3 :
-                    Compétences.defenseUp(perso);
+                    defenseUp(perso);
                     System.out.println("Vous augmentez vous défense de 5 points.");
                     break;
                 case 4:
@@ -185,12 +185,12 @@ public class MonstreAttack {
             // faire les dégats
             switch (numberCompetence) {
                 case 1, 2:
-                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss2.getDefense(), boss2.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
+                    damage = attack(numberCompetence, perso.getAttaque(), boss2.getDefense(), boss2.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
                     boss2.setHp(Math.toIntExact(boss2.getHp() - damage));
                     System.out.println("Vous avez fait " + damage + " points de dégat.");
                     break;
                 case 3 :
-                    Compétences.defenseUp(perso);
+                    defenseUp(perso);
                     System.out.println("Vous augmentez vous défense de 5 points.");
                     break;
                 case 4:
@@ -283,12 +283,12 @@ public class MonstreAttack {
             // faire les dégats
             switch (numberCompetence) {
                 case 1, 2:
-                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss3.getDefense(), boss3.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
+                    damage = attack(numberCompetence, perso.getAttaque(), boss3.getDefense(), boss3.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
                     boss3.setHp(Math.toIntExact(boss3.getHp() - damage));
                     System.out.println("Vous avez fait " + damage + " points de dégat.");
                     break;
                 case 3 :
-                    Compétences.defenseUp(perso);
+                    defenseUp(perso);
                     System.out.println("Vous augmentez vous défense de 5 points.");
                     break;
                 case 4:
@@ -380,12 +380,12 @@ public class MonstreAttack {
             // faire les dégats
             switch (numberCompetence) {
                 case 1, 2:
-                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss4.getDefense(), boss4.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
+                    damage = attack(numberCompetence, perso.getAttaque(), boss4.getDefense(), boss4.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
                     boss4.setHp(Math.toIntExact(boss4.getHp() - damage));
                     System.out.println("Vous avez fait " + damage + " points de dégat.");
                     break;
                 case 3 :
-                    Compétences.defenseUp(perso);
+                    defenseUp(perso);
                     System.out.println("Vous augmentez vous défense de 5 points.");
                     break;
                 case 4:
@@ -477,12 +477,12 @@ public class MonstreAttack {
             // faire les dégats
             switch (numberCompetence) {
                 case 1, 2:
-                    damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss5.getDefense(), boss5.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
+                    damage = attack(numberCompetence, perso.getAttaque(), boss5.getDefense(), boss5.getEsquive(),perso.getTaux_Critique(), perso.getIntelligence());
                     boss5.setHp(Math.toIntExact(boss5.getHp() - damage));
                     System.out.println("Vous avez fait " + damage + " points de dégat.");
                     break;
                 case 3 :
-                    Compétences.defenseUp(perso);
+                    defenseUp(perso);
                     System.out.println("Vous augmentez vous défense de 5 points.");
                     break;
                 case 4:
