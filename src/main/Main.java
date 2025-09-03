@@ -3,6 +3,7 @@ package main;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 import javax.swing.plaf.metal.MetalBorders.ToolBarBorder;
@@ -28,20 +29,23 @@ public class Main {
         System.out.print("Veuillez choisir une classe en rentrant son numéro : ");
 
         Scanner scanner_Classe = new Scanner(System.in);
-        int nombre;
+        int nombre=1;
+        System.out.println("Classe par défaut : Archer");
         while (true) {
+            System.out.print("Veuillez choisir une classe en rentrant son numéro : ");
             if (scanner_Classe.hasNextInt()) {
                 nombre = scanner_Classe.nextInt();
                 if(nombre<5 && nombre>0){
                     break;
                 } else {
-                    System.out.println();
-                    System.out.print("Veuillez entrer le numéro de la classe qui est entre 1 et 4 : ");
+                    System.out.println("Veuillez entrer le numéro de la classe qui est entre 1 et 4 : ");
                 }
-            } else {
-                System.out.println();
-                System.out.print("Veuillez entrer le numéro de la classe qui est entre 1 et 4 : ");
+            }else if (scanner_Classe.hasNext()) {
+                System.out.println("Erreur : ce n'est pas un entier");
                 scanner_Classe.next();
+            }else {
+                System.out.println("Fin de saisie détecté:Archer choisi par défaut");
+                break;
             }
         }
 
@@ -50,7 +54,11 @@ public class Main {
 
         Scanner scanner_Nom = new Scanner(System.in);
         String nom = "";
-        nom = scanner_Nom.nextLine();
+        try {
+            nom=scanner_Nom.nextLine();
+        } catch (NoSuchElementException e) {
+           System.err.println("pas de ligne");
+        }
         
 
         Personnage perso = new Personnage(nom,"Archer");
@@ -197,10 +205,10 @@ public class Main {
         System.out.println("Tu actuellement cette répartition de points");
         System.out.println(perso.affichage());
         
+        int stat=1;
         Scanner scanner_Stat = new Scanner(System.in);
         for(int i = 1 ; i<= nb_point_compentence; i++){
             System.out.println("Pour ton point de compétence numéro "+i+" quelle compétence veux-tu augmenter ?");
-            int stat;
             //stat = scanner_Stat.nextInt();
 
             while (true) {
@@ -211,11 +219,15 @@ public class Main {
                     } else {
                         System.out.println("Veuillez entré le numéro de la statistique");
                     }
-                } else {
-                    System.out.println("Veuillez entré le numéro de la statistique");
+                }else if(scanner_Stat.hasNext()){
+                    System.out.println("Erreur : ce n'est pas un entier");
                     scanner_Stat.next();
+                } else {
+                    System.out.println("Fin de saisie détecté:stat n°1 choisi par défaut");
+                    break;
                 }
             }
+        }
             
             switch (stat) {
                 case 1 ->  perso.setHpMax(perso.getHpMax()+5);
@@ -225,14 +237,9 @@ public class Main {
                 case 5 ->  perso.setTaux_Critique(perso.getTaux_Critique()+5);
                 case 6 ->  perso.setIntelligence(perso.getIntelligence()+5);
             }
-            
+            System.out.println(perso.affichageNb());
         }   
         //scanner_Stat.close();
-
-
-        
-        System.out.println(perso.affichageNb());
-    }
 
 
 
@@ -253,11 +260,12 @@ public class Main {
 
         Scanner scanner_Shop = new Scanner(System.in);
         String caratere_shop = "";
-        char a = scanner_Shop.next().charAt(0);
-
-        if (a == 'y') {
-            shop_Menu(perso);
-        } else {
+        try {
+            char a = scanner_Shop.next().charAt(0);
+             if (a == 'y') {
+                shop_Menu(perso);
+            }
+        } catch (NoSuchElementException e) {
             System.out.println("Non ? Alors à l'aventure !");
         }
     }
@@ -272,7 +280,7 @@ public class Main {
         System.out.println("2: Potion (soin ou amélioration de statistique temporaire 3 combats)");
         System.out.println("3: Retour à l'aventure");
         
-        int shop;
+        int shop=3;
         Scanner scanner_Shop = new Scanner(System.in);
         while (true) {
             if (scanner_Shop.hasNextInt()) {
@@ -282,8 +290,15 @@ public class Main {
                 } else {
                     System.out.println("Veuillez entrer le numéro de l'option que vous voulez choisir");
                 }
-            }
-        }        
+                }else if(scanner_Shop.hasNext()){
+                    System.out.println("Erreur : ce n'est pas un entier");
+                    scanner_Shop.next();
+                }else {
+                    System.out.println("Fin de saisie détecté:Retour");
+                    break;
+                }
+            
+        }    
 
         switch (shop) {
             case 1 :
@@ -311,7 +326,7 @@ public class Main {
         System.out.println("5: potion d'intelligence(Augente de 40 l'intelligence) ----> coût 20 golds");
         System.out.println("6: retour dans le choix du shop");
 
-        int shop_Potion;
+        int shop_Potion=6;
         Scanner scanner_Shop_Potion = new Scanner(System.in);
         while (true) {
             if (scanner_Shop_Potion.hasNextInt()) {
@@ -321,6 +336,12 @@ public class Main {
                 } else {
                     System.out.println("Veuillez entré le numéro de l'objet que vous voulez acheter");
                 }
+            }else if (scanner_Shop_Potion.hasNext()){
+                System.out.println("Erreur : ce n'est pas un entier");
+                scanner_Shop_Potion.next();
+            }else {
+            System.out.println("Fin de saisie détecté:Retour au shop");
+            break;
             }
         }
             
@@ -404,7 +425,7 @@ public class Main {
         System.out.println("8: Equipement de précision(augmente de 15 le Taux de Critique) ----> coût 25 golds");
         System.out.println("9: Retour dans le choix du shop");
 
-        int shop_Equipement;
+       int shop_Equipement=9;
         Scanner scanner_Shop_Equipement = new Scanner(System.in);
         while (true) {
             if (scanner_Shop_Equipement.hasNextInt()) {
@@ -414,6 +435,12 @@ public class Main {
                 } else {
                     System.out.println("Veuillez entré le numéro de l'objet que vous voulez acheter");
                 }
+            }else if(scanner_Shop_Equipement.hasNext()){
+                System.out.println("Erreur : ce n'est pas un entier");
+                scanner_Shop_Equipement.next();
+            }else {
+            System.out.println("Fin de saisie détecté:Retour au shop");
+            break;
             }
         }
         switch (shop_Equipement) {

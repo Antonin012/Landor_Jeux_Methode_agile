@@ -66,12 +66,24 @@ public class MonstreAttack {
 
             // ask joueur compétence
             Scanner scannerCompetence = new Scanner(System.in);
-            int numberCompetence = 0;
-            int n = 0;
-
+            int numberCompetence = 1;
             System.out.print("Choissisez une attaque : ");
-            numberCompetence = scannerCompetence.nextInt();       
-            
+            while (true) {
+            if (scannerCompetence.hasNextInt()) {
+                numberCompetence= scannerCompetence.nextInt();
+                if(numberCompetence<5 && numberCompetence>0){
+                    break;
+                } else {
+                    System.out.println("Veuillez entrer le numéro de la compétence qui est entre 1 et 4 : ");
+                }
+            }else if (scannerCompetence.hasNext()) {
+                System.out.println("Erreur : ce n'est pas un entier");
+                scannerCompetence.next();
+            }else {
+                System.out.println("Fin de saisie détecté:compétence n°1 choisi par défaut");
+                break;
+            }
+        }
             long damage = 0;
             // faire les dégats
             switch (numberCompetence) {
@@ -90,7 +102,7 @@ public class MonstreAttack {
                     boss1.setHp(0);
                     break;
                 case 6:
-                    Main.game_over();
+                    Main3.game_over();
                 default:
                     break;
             }
@@ -99,7 +111,7 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
-        Main.fin_Bonus_Stat(perso);
+        Main3.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss2(Personnage boss2, Personnage perso) {
@@ -149,12 +161,24 @@ public class MonstreAttack {
 
             // ask joueur compétence
             Scanner scannerCompetence = new Scanner(System.in);
-            int numberCompetence = 0;
-            int n = 0;
-
+            int numberCompetence = 1;
             System.out.print("Choissisez une attaque : ");
-            numberCompetence = scannerCompetence.nextInt();       
-            
+            while (true) {
+            if (scannerCompetence.hasNextInt()) {
+                numberCompetence= scannerCompetence.nextInt();
+                if(numberCompetence<5 && numberCompetence>0){
+                    break;
+                } else {
+                    System.out.println("Veuillez entrer le numéro de la compétence qui est entre 1 et 4 : ");
+                }
+            }else if (scannerCompetence.hasNext()) {
+                System.out.println("Erreur : ce n'est pas un entier");
+                scannerCompetence.next();
+            }else {
+                System.out.println("Fin de saisie détecté:compétence n°1 choisi par défaut");
+                break;
+            }
+        }
             long damage = 0;
             // faire les dégats
             switch (numberCompetence) {
@@ -173,7 +197,7 @@ public class MonstreAttack {
                     boss2.setHp(0);
                     break;
                 case 6:
-                    Main.game_over();
+                    Main3.game_over();
                 default:
                     break;
             }
@@ -182,7 +206,7 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
-        Main.fin_Bonus_Stat(perso);
+        Main3.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss3(Personnage boss3, Personnage perso) {
@@ -232,12 +256,24 @@ public class MonstreAttack {
 
             // ask joueur compétence
             Scanner scannerCompetence = new Scanner(System.in);
-            int numberCompetence = 0;
-            int n = 0;
-
+            int numberCompetence = 1;
             System.out.print("Choissisez une attaque : ");
-            numberCompetence = scannerCompetence.nextInt();       
-            
+            while (true) {
+            if (scannerCompetence.hasNextInt()) {
+                numberCompetence= scannerCompetence.nextInt();
+                if(numberCompetence<5 && numberCompetence>0){
+                    break;
+                } else {
+                    System.out.println("Veuillez entrer le numéro de la compétence qui est entre 1 et 4 : ");
+                }
+            }else if (scannerCompetence.hasNext()) {
+                System.out.println("Erreur : ce n'est pas un entier");
+                scannerCompetence.next();
+            }else {
+                System.out.println("Fin de saisie détecté:compétence n°1 choisi par défaut");
+                break;
+            }
+        }
             long damage = 0;
             // faire les dégats
             switch (numberCompetence) {
@@ -256,7 +292,7 @@ public class MonstreAttack {
                     boss3.setHp(0);
                     break;
                 case 6:
-                    Main.game_over();
+                    Main3.game_over();
                 default:
                     break;
             }
@@ -265,7 +301,7 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
-        Main.fin_Bonus_Stat(perso);
+        Main3.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss4(Personnage boss4, Personnage perso) {
@@ -315,12 +351,24 @@ public class MonstreAttack {
 
             // ask joueur compétence
             Scanner scannerCompetence = new Scanner(System.in);
-            int numberCompetence = 0;
-            int n = 0;
-
+            int numberCompetence = 1;
             System.out.print("Choissisez une attaque : ");
-            numberCompetence = scannerCompetence.nextInt();       
-            
+            while (true) {
+            if (scannerCompetence.hasNextInt()) {
+                numberCompetence= scannerCompetence.nextInt();
+                if(numberCompetence<5 && numberCompetence>0){
+                    break;
+                } else {
+                    System.out.println("Veuillez entrer le numéro de la compétence qui est entre 1 et 4 : ");
+                }
+            }else if (scannerCompetence.hasNext()) {
+                System.out.println("Erreur : ce n'est pas un entier");
+                scannerCompetence.next();
+            }else {
+                System.out.println("Fin de saisie détecté:compétence n°1 choisi par défaut");
+                break;
+            }
+            }
             long damage = 0;
             // faire les dégats
             switch (numberCompetence) {
@@ -339,7 +387,7 @@ public class MonstreAttack {
                     boss4.setHp(0);
                     break;
                 case 6:
-                    Main.game_over();
+                    Main3.game_over();
                 default:
                     break;
             }
@@ -348,7 +396,7 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
-        Main.fin_Bonus_Stat(perso);
+        Main3.fin_Bonus_Stat(perso);
     }
 
     public static void combatBoss5(Personnage boss5, Personnage perso) {
@@ -398,12 +446,24 @@ public class MonstreAttack {
 
             // ask joueur compétence
             Scanner scannerCompetence = new Scanner(System.in);
-            int numberCompetence = 0;
-            int n = 0;
-
+            int numberCompetence = 1;
             System.out.print("Choissisez une attaque : ");
-            numberCompetence = scannerCompetence.nextInt();       
-            
+            while (true) {
+            if (scannerCompetence.hasNextInt()) {
+                numberCompetence= scannerCompetence.nextInt();
+                if(numberCompetence<5 && numberCompetence>0){
+                    break;
+                } else {
+                    System.out.println("Veuillez entrer le numéro de la compétence qui est entre 1 et 4 : ");
+                }
+            }else if (scannerCompetence.hasNext()) {
+                System.out.println("Erreur : ce n'est pas un entier");
+                scannerCompetence.next();
+            }else {
+                System.out.println("Fin de saisie détecté:compétence n°1 choisi par défaut");
+                break;
+            }
+        }
             long damage = 0;
             // faire les dégats
             switch (numberCompetence) {
@@ -422,7 +482,7 @@ public class MonstreAttack {
                     boss5.setHp(0);
                     break;
                 case 6:
-                    Main.game_over();
+                    Main3.game_over();
                 default:
                     break;
             }
@@ -432,6 +492,6 @@ public class MonstreAttack {
 
             Toolbox.wait(3000);               
         }
-        Main.fin_Bonus_Stat(perso);
+        Main3.fin_Bonus_Stat(perso);
     }
 }
