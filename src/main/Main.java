@@ -12,9 +12,9 @@ public class Main {
         Toolbox.pressX();
         LoreAffichage.AffichageLore();
 
-        System.out.print("Appuyer sur entrer pour continuer : ");
-
         Toolbox.pressEnter();
+
+        Toolbox.clearScreen();
 
         System.out.println();
         System.out.println(Classes.affichage());
@@ -77,7 +77,7 @@ public class Main {
         System.out.println();
         // afficher dialogue boss1
         Boss1Affichage.AffichageDialogueBoss();
-        Toolbox.wait(4000);
+        Toolbox.wait(2500);
         // clear
 
         Toolbox.clearScreen();
@@ -95,48 +95,93 @@ public class Main {
             System.out.println("HP : " + boss1.getHp());
             System.out.println();
             Boss1Affichage.AffichageBoss();
+
+            AffichageMenuCombat.Affichage();
             
-            switch (perso.getClasseName()) {
-                case "Archer":
-                ClassesAffichageCombat.archer();
-                break;
-                case "Chevalier":
-                ClassesAffichageCombat.chevalier();
-                break;
-                case "Mage":
-                ClassesAffichageCombat.mage();
-                break;
-                case "Voleur":
-                ClassesAffichageCombat.voleur();
-                break;
-                default:
-                break;
-            }
-            // ask joueur compétence
-            Scanner scannerCompetence = new Scanner(System.in);
-            int numberCompetence = 0;
-            int n = 0;
-            do{
-                System.out.print("Choissisez une attaque : ");
-                numberCompetence = scannerCompetence.nextInt();
-                if (n>0) {System.out.println("Veuillez entrer un numéro qui est entre 1 et 4");}
-                n++;
-            }while(nombre>4 || nombre<1);
+            int choiceCombatMenu = 0;
+            Scanner scanner = new Scanner(System.in);
+            choiceCombatMenu = scanner.nextInt();
             
-            // faire les dégats
-            long damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss1.getDefense(), boss1.getEsquive());
+            Toolbox.clearScreen();
             
+            System.out.println("HP : " + boss1.getHp());
+            System.out.println();
+            Boss1Affichage.AffichageBoss();
+
+            switch (choiceCombatMenu) {
+                case 1:
+                    switch (perso.getClasseName()) {
+                        case "Archer":
+                        ClassesAffichageCombat.archer();
+                        break;
+                        case "Chevalier":
+                        ClassesAffichageCombat.chevalier();
+                        break;
+                        case "Mage":
+                        ClassesAffichageCombat.mage();
+                        break;
+                        case "Voleur":
+                        ClassesAffichageCombat.voleur();
+                        break;
+                        default:
+                        break;
+                    }
+                    // ask joueur compétence
+                    Scanner scannerCompetence = new Scanner(System.in);
+                    int numberCompetence = 0;
+                    int n = 0;
+                    do{
+                        System.out.print("Choissisez une attaque : ");
+                        numberCompetence = scannerCompetence.nextInt();
+                        if (n>0) {System.out.println("Veuillez entrer un numéro qui est entre 1 et 4");}
+                        n++;
+                    }while(nombre>4 || nombre<1);
+                    
+                    long damage = 0;
+                    // faire les dégats
+                    switch (numberCompetence) {
+                        case 1, 2:
+                            damage = Compétences.attack(numberCompetence, perso.getAttaque(), boss1.getDefense(), boss1.getEsquive());
+                            boss1.setHp(Math.toIntExact(boss1.getHp() - damage));
+                            System.out.println("Vous avez fait " + damage + " points de dégat.");
+                            break;
+                        case 3 :
+                            Compétences.defenseUp(perso);
+                            System.out.println("Vous augmentez vous défense de 5 points.");
+                        case 4:
+                            break;
+                        case 5:
+                            boss1.setHp(0);
+                            break;
+                        default:
+                            break;
+                    }
+
+                    
+                    
+                    
+                    
+                    
+                    Toolbox.wait(3000);
+                    break;
+                case 2:
+                    System.out.println("Potions");
+                    break;
+                case 3:
+                    System.exit(0);
+                }
             
-            boss1.setHp(Math.toIntExact(boss1.getHp() - damage));
-            System.out.println("Vous avez fait " + damage + " points de dégat.");
-            
-            Toolbox.wait(3000);
+
             
         }
-        
+        Toolbox.clearScreen();
+
+        Compétences.resetdef(perso);
+
         perso.setXp(51);
+        
         if(changement_de_level(perso)){
-            amelioration_de_stat(perso);
+                amelioration_de_stat(perso);
         }
         
         Toolbox.clearScreen();

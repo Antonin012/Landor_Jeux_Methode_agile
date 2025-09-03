@@ -31,7 +31,7 @@ public class Toolbox {
         Scanner scanner = new Scanner(System.in);
         String input = scanner.nextLine();
 
-        System.out.print("Appuyer sur entrer pour continuer : ");
+        System.out.print("Appuyer sur entrée pour continuer : ");
 
         while (!input.equals("")) {
             Toolbox.clearScreen();
