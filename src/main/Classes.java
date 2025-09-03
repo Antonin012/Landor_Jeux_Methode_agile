@@ -17,7 +17,8 @@ public enum Classes {
     Boss1(100,15,15,10,10,0),
     Boss2(200,25,20,15,15,0),
     Boss3(300,30,25,20,20,0),
-    Boss4(450,40,40,30,25,0);
+    Boss4(450,40,30,30,25,0),
+    Boss5(600,50,35,35,35,0);
 
     private int HP;
     private int ATTAQUE;
@@ -42,10 +43,6 @@ public enum Classes {
     public int getTAUX_CRITIQUE() {return TAUX_CRITIQUE;}
     public int getINTELLIGENCE() {return INTELLIGENCE;}
 
-    static int milieu = 1 ;
-
-
-
     public static String affichage() {
 
         
@@ -61,9 +58,8 @@ public enum Classes {
                 return text;
             } else {
                 String stats = classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";
-                text += ascii_perso(perso,stats,milieu);/**classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";**/
+                text += ascii_perso(perso,stats);/**classe +": HP : " + classe.getHP() + ", ATTAQUE : " + classe.getATTAQUE() + "DEFENSE : " + classe.getDEFENSE() + ", ESQUIVE : " + classe.getESQUIVE() + ", TAUX DE CRITIQUE : " + classe.getTAUX_CRITIQUE() + ", INTELLIGENCE : " + classe.getINTELLIGENCE() + "\n";**/
             }
-            milieu++;
             
             perso++;
         
@@ -72,16 +68,14 @@ public enum Classes {
         return text;
     }
         
-    public static String ascii_perso(int nb,String stats,int milieu){
+    public static String ascii_perso(int nb,String stats){
         String text = "";
-        
+
         try (BufferedReader br = new BufferedReader(new FileReader(System.getProperty("user.dir") + "/res/ascii-art/"+nb+".txt"))) {
             String line;
-            int premiere = 0;
+            int milieu = 1 ;
             while ((line = br.readLine()) != null) {
-                if ((milieu<5 && milieu>0)&& premiere == 0){
-                    text += "perso " + milieu; 
-                }
+                milieu++;
                 if (milieu == 10){
                     text += line;
                     text +=  "            " + stats;
@@ -93,7 +87,6 @@ public enum Classes {
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
-                premiere++;
             }
         } catch (IOException e) {
             e.printStackTrace();
