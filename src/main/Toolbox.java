@@ -32,7 +32,7 @@ public class Toolbox {
 
         Scanner scanner = new Scanner(System.in);
         String input = scanner.nextLine();
-
+        
         while (!input.equals("")) {
             Toolbox.clearScreen();
             LoreAffichage.AffichageLore();;
