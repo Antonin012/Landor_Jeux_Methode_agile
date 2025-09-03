@@ -9,7 +9,7 @@ Nous avons corrigé les bugs dans le code, nous avons bien avancé sur git
 
 
 ## Ce que nous allons faire durant le prochain sprint
-un rework du code pour appliquer le code démandé
+un rework du code pour appliquer le code démandé dans les US git.
 
 ## Rétrospective
 
