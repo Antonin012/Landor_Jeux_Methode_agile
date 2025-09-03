@@ -306,7 +306,7 @@ public class Main {
     }
 
     public static void interlude(Personnage perso){
-        System.out.println("voulez vous allez allez au shop ? si oui appuyer sur y puis sur entrée sinon une autre touche (puis entrée)");
+        System.out.println("voulez vous allez au shop ? si oui appuyer sur y puis sur entrée sinon une autre touche (puis entrée)");
 
         Scanner scanner_Shop = new Scanner(System.in);
         String caratere_shop = "";
