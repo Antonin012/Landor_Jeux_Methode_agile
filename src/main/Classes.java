@@ -7,7 +7,15 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public enum Classes {
-    Archer(80,40,10,30,50,0),Chevalier(100,30,30,15,30,0),Mage(120,10,10,30,40,40),Voleur(80,20,15,50,30,0);
+    Archer(80,40,10,30,50,0),
+    Chevalier(100,30,30,15,30,0),
+    Mage(120,10,10,30,40,40),
+    Voleur(80,20,15,50,30,0),
+    Sbire(50,10,5,10,10,0),
+    Boss1(100,15,15,10,10,0),
+    Boss2(200,25,20,15,15,0),
+    Boss3(300,30,25,20,20,0),
+    Boss4(450,40,40,30,25,0);
 
     private int HP;
     private int ATTAQUE;
