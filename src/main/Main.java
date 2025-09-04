@@ -238,6 +238,7 @@ public class Main {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        Scoarboard.afficherLeaderboard();
         System.exit(0);
     }
     

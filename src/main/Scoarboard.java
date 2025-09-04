@@ -14,10 +14,8 @@ public class Scoarboard {
 
     
     public static void updateLeaderboard(Personnage personnage) {
-        List<Personnage> leaderboard = new ArrayList<Personnage>();
-
-        // Lire le CSV s'il existe
         File file = new File(System.getProperty("user.dir") + File.separator+"res"+File.separator+"scoarboard"+File.separator+"data.csv");
+        List<Personnage> leaderboard = new ArrayList<Personnage>();
         if (file.exists()) {
             try (BufferedReader br = new BufferedReader(new FileReader(file))) {
                 String line;
@@ -64,5 +62,30 @@ public class Scoarboard {
         System.out.println("Leaderboard mis à jour !");
         leaderboard.forEach(System.out::println);
     }
-}
 
+    
+    public static void afficherLeaderboard() {
+        List<Personnage> leaderboard = new ArrayList<>();
+
+        // Lecture du CSV
+        File file = new File(System.getProperty("user.dir") + File.separator+"res"+File.separator+"scoarboard"+File.separator+"data.csv");
+        if (file.exists()) {
+            try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+                String line;
+                while ((line = br.readLine()) != null) {
+                    String[] parts = line.split(",");
+                    if (parts.length == 3) {
+                        leaderboard.add(new Personnage(parts[0],parts[2],Integer.parseInt(parts[1])));
+                    }
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        AffichageleaderboardAscii.Affichage();
+        for (Personnage p : leaderboard) {
+
+            System.out.println(p.getNom()+" "+p.get_Score()+" "+p.getClasseName());
+        }
+    }
+}
