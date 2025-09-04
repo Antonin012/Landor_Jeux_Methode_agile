@@ -1,4 +1,4 @@
-package main;
+Onpackage main;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -44,7 +44,7 @@ public class Main {
 
     
 
-        Signal.handle(new Signal("INT"), new SignalHandler() {
+        /**Signal.handle(new Signal("INT"), new SignalHandler() {
             @Override
             public void handle(Signal sig) {
                 System.out.println("🚫 Ctrl+C ignoré !");
@@ -57,7 +57,7 @@ public class Main {
             public void handle(Signal sig) {
                 //System.out.println("🚫 Ctrl+Z ignoré !");
             }
-        });
+        });**/
 
         while (true) {
         Toolbox.clearScreen();
@@ -508,6 +508,8 @@ public class Main {
                         }
                     } else {
                         perso.setAttaque(perso.getAttaque()+Main.magasinItems.get("epee_en_bois").getValue());
+                        perso.setStat_Object_Attaque(Main.magasinItems.get("epee_en_bois").getValue());
+                        perso.setObject_Attaque(true);
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -527,6 +529,8 @@ public class Main {
                         }
                     } else {
                         perso.setAttaque(perso.getAttaque()+Main.magasinItems.get("epee_en_fer").getValue());
+                        perso.setStat_Object_Attaque(Main.magasinItems.get("epee_en_fer").getValue());
+                        perso.setObject_Attaque(true);
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -545,6 +549,8 @@ public class Main {
                         }
                     } else {
                         perso.setDefense(perso.getDefense()+Main.magasinItems.get("Armure_en_cuir").getValue());
+                        perso.setStat_Object_Protection(Main.magasinItems.get("Armure_en_cuir").getValue());
+                        perso.setObject_Protection(true);
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -563,6 +569,8 @@ public class Main {
                         }
                     } else {
                         perso.setDefense(perso.getDefense()+Main.magasinItems.get("Armure_en_plaque").getValue());
+                        perso.setStat_Object_Protection(Main.magasinItems.get("Armure_en_plaque").getValue());
+                        perso.setObject_Protection(true);
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -581,6 +589,8 @@ public class Main {
                         }
                     } else {
                         perso.setIntelligence(perso.getIntelligence()+Main.magasinItems.get("Livre_Ancien").getValue());
+                        perso.setStat_Object_Intelligence(Main.magasinItems.get("Livre_Ancien").getValue());
+                        perso.setObject_Intelligence(true);
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -599,6 +609,8 @@ public class Main {
                         }
                     } else {
                         perso.setIntelligence(perso.getIntelligence()+Main.magasinItems.get("Grimoire_Antique").getValue());
+                        perso.setStat_Object_Intelligence(Main.magasinItems.get("Grimoire_Antique").getValue());
+                        perso.setObject_Intelligence(true);
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -612,6 +624,8 @@ public class Main {
                     } else {
                         System.out.println("Tu viens de gagner en esquive en passant de "+ perso.getEsquive() + " à " + Main.magasinItems.get("Equipement_d_étirement").getValue());
                         perso.setEsquive(perso.getEsquive()+Main.magasinItems.get("Equipement_d_étirement").getValue());
+                        perso.setStat_Object_Protection(Main.magasinItems.get("Equipement_d_étirement").getValue());
+                        perso.setObject_Esquive(true);
                     }
                     perso.affichage();
                     shop_Equipement(perso);
@@ -625,6 +639,8 @@ public class Main {
                     } else {
                         System.out.println("Tu viens de gagner en Taux de critique en passant de "+ perso.getTaux_Critique() + " à " + Main.magasinItems.get("Equipement_de_précision").getValue());
                         perso.setTaux_Critique(perso.getTaux_Critique()+Main.magasinItems.get("Equipement_de_précision").getValue());
+                        perso.setStat_Object_Protection(Main.magasinItems.get("Equipement_de_précision").getValue());
+                        perso.setObject_Taux_Critique(true);
                     }
                     perso.affichage();
                     shop_Equipement(perso);
