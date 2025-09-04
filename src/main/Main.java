@@ -33,7 +33,7 @@ public class Main {
             magasinItems.put("epee_en_bois", epee_en_bois);
             magasinItems.put("epee_en_fer", epee_en_fer);
             magasinItems.put("Armure_en_cuir", Armure_en_cuir);
-            magasinItems.put("rmure_en_plaque", Armure_en_plaque);
+            magasinItems.put("Armure_en_plaque", Armure_en_plaque);
             magasinItems.put("Livre_Ancien", Livre_Ancien);
             magasinItems.put("Grimoire_Antique", Grimoire_Antique);
             magasinItems.put("Equipement_d_étirement", Equipement_d_étirement);
