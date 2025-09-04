@@ -33,7 +33,7 @@ public class Main {
             magasinItems.put("epee_en_bois", epee_en_bois);
             magasinItems.put("epee_en_fer", epee_en_fer);
             magasinItems.put("Armure_en_cuir", Armure_en_cuir);
-            magasinItems.put("Armure_en_plaque", Armure_en_plaque);
+            magasinItems.put("rmure_en_plaque", Armure_en_plaque);
             magasinItems.put("Livre_Ancien", Livre_Ancien);
             magasinItems.put("Grimoire_Antique", Grimoire_Antique);
             magasinItems.put("Equipement_d_étirement", Equipement_d_étirement);
@@ -44,7 +44,7 @@ public class Main {
 
     
 
-        /**Signal.handle(new Signal("INT"), new SignalHandler() {
+        Signal.handle(new Signal("INT"), new SignalHandler() {
             @Override
             public void handle(Signal sig) {
                 System.out.println("🚫 Ctrl+C ignoré !");
@@ -57,7 +57,7 @@ public class Main {
             public void handle(Signal sig) {
                 //System.out.println("🚫 Ctrl+Z ignoré !");
             }
-        });**/
+        });
 
         while (true) {
         Toolbox.clearScreen();
