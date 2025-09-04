@@ -334,7 +334,7 @@ public class MonstreAttack extends Compétences {
                         
             System.out.println("HP : " + boss4.getHp());
             System.out.println();
-            BossAffichage.AffichageBoss2();
+            BossAffichage.AffichageBoss4();
 
             System.out.println();
             System.out.println("Vos HP : " + perso.getHp());
