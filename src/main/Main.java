@@ -91,7 +91,7 @@ public class Main {
                 System.out.println("Erreur : ce n'est pas un entier");
                 scanner_Classe.next();
             }else {
-                System.out.println("Fin de saisie détecté:Archer choisi par défaut");
+                System.out.println("Fin de saisie détecté : Archer choisi par défaut");
                 break;
             }
         }
@@ -253,13 +253,13 @@ public class Main {
         }
         System.out.println("Vu que tu viens de passer "+perso.getLevel()+" tu as le droit à "+nb_point_compentence+" point de compétence");
         System.out.println("Tu peux choisir la ou les statistique a augmenter");
-        System.out.println("Tu actuellement cette répartition de points");
+        System.out.println("Tu as actuellement cette répartition de points : ");
         System.out.println(perso.affichageNb());
         
         int stat=1;
         Scanner scanner_Stat = new Scanner(System.in);
         for(int i = 1 ; i<= nb_point_compentence; i++){
-            System.out.println("Pour ton point de compétence numéro "+i+" quelle compétence veux-tu augmenter ?");
+            System.out.println("Pour ton point de compétence numéro "+i+", quelle compétence veux-tu augmenter ?");
             //stat = scanner_Stat.nextInt();
 
             while (true) {
@@ -268,13 +268,13 @@ public class Main {
                     if(stat<7 && stat>0){
                         break;
                     } else {
-                        System.out.println("Veuillez entré le numéro de la statistique");
+                        System.out.println("Veuillez entrer le numéro de la statistique");
                     }
                 }else if(scanner_Stat.hasNext()){
                     System.out.println("Erreur : ce n'est pas un entier");
                     scanner_Stat.next();
                 } else {
-                    System.out.println("Fin de saisie détecté:stat n°1 choisi par défaut");
+                    System.out.println("Fin de saisie détecté : stat n°1 choisi par défaut");
                     break;
                 }
             }
@@ -346,7 +346,7 @@ public class Main {
                     System.out.println("Erreur : ce n'est pas un entier");
                     scanner_Shop.next();
                 }else {
-                    System.out.println("Fin de saisie détecté:Retour");
+                    System.out.println("Fin de saisie détecté : Retour");
                     break;
                 }
             
@@ -386,13 +386,13 @@ public class Main {
                 if(shop_Potion<7 && shop_Potion>0){
                     break;
                 } else {
-                    System.out.println("Veuillez entré le numéro de l'objet que vous voulez acheter");
+                    System.out.println("Veuillez entrer le numéro de l'objet que vous voulez acheter");
                 }
             }else if (scanner_Shop_Potion.hasNext()){
                 System.out.println("Erreur : ce n'est pas un entier");
                 scanner_Shop_Potion.next();
             }else {
-            System.out.println("Fin de saisie détecté:Retour au shop");
+            System.out.println("Fin de saisie détecté : Retour au shop");
             break;
             }
         }
@@ -485,13 +485,13 @@ public class Main {
                 if(shop_Equipement<10 && shop_Equipement>0){
                     break;
                 } else {
-                    System.out.println("Veuillez entré le numéro de l'objet que vous voulez acheter");
+                    System.out.println("Veuillez entrer le numéro de l'objet que vous voulez acheter");
                 }
             }else if(scanner_Shop_Equipement.hasNext()){
                 System.out.println("Erreur : ce n'est pas un entier");
                 scanner_Shop_Equipement.next();
             }else {
-            System.out.println("Fin de saisie détecté:Retour au shop");
+            System.out.println("Fin de saisie détecté : Retour au shop");
             break;
             }
         }
